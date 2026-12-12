@@ -1,0 +1,1218 @@
+/* v3.css — 分析中心「清爽減法對照版」（2026-11-24 Tom＋agy＋Claude；只有 build_analysis.js --v3 產的頁面會載入，疊在 v2.css 上面）
+   11/24 晚 Tom 比完：骨架回到 v2（跑馬燈、焦點預設路單、右欄能單場買的都留），加：一句話定位、「這場重點」（首頁焦點卡＋單場頁）、
+   焦點卡先秀兩排路單、熱門場次表、路單榜預設主要聯賽讓分大小、不讓分沒動不畫平線 */
+
+/* ── 一句話定位 ── */
+.v3-lead{margin:4px 0 14px; font-size:.95rem; line-height:1.6; color:#cfd6e0}
+.v3-lead .ld{display:inline-block}
+
+/* ── 這場重點（首頁焦點卡：深色；單場頁：白底卡片） ── */
+.pts3{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.pts3 li{display:grid; grid-template-columns:5.6em minmax(0,1fr); gap:10px; align-items:baseline; border-radius:10px; padding:8px 12px; font-size:.86rem; line-height:1.55}
+.fp-k{font-size:.8rem; font-weight:900}
+.fx3-h{margin:0 0 6px; font-size:.92rem; font-weight:900; color:#fff}
+.fx3-h small{margin-left:8px; font-size:.74rem; font-weight:700; color:#9aa4b2}
+.fx .pts3 li{background:#11151c; color:#cfd6e0}
+.fx .fp-k{color:#ffb86b}
+.fx .fp-v b{color:#fff}
+.pts3-card .pts3 li{background:var(--surface); color:var(--fg)}
+/* 12/10 Tom：「大小分、讓分近況、賽程換一個字體顏色聚眼球」→ 深橘（紅＝過／大、藍＝倒／小是數據色，標題不用這兩色）；首頁卡片「看重點」的標題同一色 */
+.pts3-card .fp-k{color:#d9480f; font-size:.86rem}
+.h4-kp > small{color:#d9480f}
+/* 12/10 Tom：「這隊自己得幾分也很重要」→ 大小分底下一張小表：每隊近 10 場平均 得分／失分／總分 */
+.pt-ou{display:grid; grid-template-columns:minmax(0,1fr) repeat(3, auto); column-gap:16px; row-gap:2px; margin:6px 0 4px; align-items:baseline; font-variant-numeric:tabular-nums; max-width:380px}   /* 電腦版卡片很寬：不限寬的話隊名在最左、數字跑到最右邊，很難對著看 */
+.pt-ou > span{text-align:right; white-space:nowrap}
+.pt-ou > .pt-nm{text-align:left; overflow:hidden; text-overflow:ellipsis; font-weight:800}
+.pt-h{font-size:.74rem; font-weight:800; color:var(--muted)}
+.pt-sd{font-style:normal; font-size:.66rem; font-weight:800; line-height:1.4; border:1px solid #c9d0da; color:#5b6470; border-radius:4px; padding:0 3px; margin-right:5px; vertical-align:.12em}
+.pt-sum{display:block}
+.fx .pt-h{color:#9aa4b2} .fx .pt-sd{border-color:#3a4250; color:#cfd6e0}
+
+/* ── 焦點卡：先秀讓分、大小兩排，其他玩法按「顯示其他盤路」展開（電腦、手機都一樣） ── */
+.fx3b .fx-row.fx-opt{display:none}
+.fx3b.all .fx-row.fx-opt{display:grid}
+.fx3b .fx-all{display:block}
+.nw{white-space:nowrap}   /* 「本季 56% 16 場・」「近 10 場 40%」、「（客 1.62／主 1.82）」各自不斷行 */
+
+/* ── 今明熱門場次：最右一欄只放一個連續紀錄 ── */
+.gl3 .sec-h{flex-wrap:wrap}
+.qt3 .q-t small{display:block; line-height:1.35}
+.q-tip{font-size:.8rem}
+.tip3{display:inline-flex; flex-wrap:wrap; gap:0 6px; font-weight:800}
+.tip3 b{color:var(--fg); font-weight:900}
+.tip3.r{color:#c0262d} .tip3.b{color:#1b5fbf}
+.gl-more3{flex-wrap:wrap; text-align:center} .gl-more3 span{display:inline-block}
+
+/* ── 隊名連結（11/25 Tom：看到隊名就能點，在新分頁開那一隊的球隊頁）：平常看起來跟原本一樣，滑過去才有底線 ── */
+.tml{color:inherit; text-decoration:none; font-weight:inherit}
+.tml:hover{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px}
+.tml:focus-visible{outline:2px solid #ff9a3c; outline-offset:2px; border-radius:3px}
+/* 整塊可點的（賽事表精簡列、能單場買的、球隊頁的下一場）：一層透明連結蓋住整塊進這場，隊名浮在上面另外連球隊頁 */
+.grow3, .sl3, .m-next{position:relative}
+.gr-cover{position:absolute; inset:0; z-index:1; border-radius:inherit}
+:is(.grow3, .sl3, .m-next) .tml{position:relative; z-index:2}
+/* 能單場買的：原本整張卡是 .sl a → 卡片樣式搬到 li，裡面的連結不要再套卡片樣式 */
+.sl .sl3{display:flex; gap:10px; align-items:flex-start; background:#1a202a; border:1px solid #2a3240; border-radius:12px; padding:8px 10px; color:#e8ecf2}
+.sl .sl3:hover{border-color:#ff9a3c}
+.sl .sl3 a{display:inline; background:none; border:0; border-radius:0; padding:0; color:inherit}
+.sl .sl3 a.gr-cover{border-radius:12px}
+/* 報價表、異動榜的「客 vs 主」：隊名不在 vs 的連結裡了，主客小角標照 v2.css 補上 */
+:is(.q-vs, .mvs) .t-a::before{content:"客"}
+:is(.q-vs, .mvs) .t-h::before{content:"主"}
+:is(.q-vs, .mvs) :is(.t-a, .t-h)::before{display:inline-block; font-size:.6rem; font-weight:800; line-height:1.5; padding:0 4px; margin-right:4px; border-radius:4px; vertical-align:.2em; letter-spacing:0; font-style:normal}
+.q-vs b{font-weight:900; font-size:.95rem}
+.mvs b{font-weight:900; color:var(--fg)}
+.mvs > a{color:var(--muted); text-decoration:none; font-size:.85rem; font-weight:800}
+.mvt td.m small a{color:var(--muted); text-decoration:none}
+.fx-vs .fx-vm{color:inherit; text-decoration:none}
+
+/* ── 首頁焦點卡：隊名連球隊頁之後，「進這場」要有一顆夠大的按鈕（11/25 Tom：只能點 vs 太小）── */
+.fx-vs{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px}
+.fx-nm{min-width:0}
+.fx-nm > b{white-space:nowrap}   /* 隊名太長時整個換到下一行，不要斷在字中間（奧克拉荷馬雷／霆） */
+.fx-in{margin-left:auto; flex:0 0 auto; display:inline-flex; align-items:center; border-radius:99px; padding:8px 16px; background:#ff9a3c; color:#1c212b !important;
+  font-size:.95rem; font-weight:900; line-height:1.2; text-decoration:none; white-space:nowrap}
+.fx-in:hover{background:#ffb066}
+.fx-in:focus-visible{outline:2px solid #fff; outline-offset:2px}
+@media (max-width:520px){ .fx-in{margin-left:0; width:100%; justify-content:center; padding:10px 14px} }
+
+/* ── 球隊頁頁首（11/25 Tom 圖片2；晚上看手機「超亂超醜」改版：隊名右邊只放兩顆按鈕、接下來的比賽放下面，不要標題與說明，電腦手機一樣）── */
+.th3{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 20px; align-items:start}
+.th3-cta{display:flex; gap:8px; align-self:center}
+.th-cta{display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:99px; padding:9px 16px; font:inherit; font-weight:900; font-size:.92rem; line-height:1.2; text-decoration:none; white-space:nowrap; cursor:pointer}
+.th-line{background:#06c755; color:#fff; border:1.5px solid #06c755}
+.th-line img{border-radius:4px}
+.th-vip{background:transparent; border:1.5px solid #ffb86b; color:#ffd2a1}
+.th-vip:hover{background:rgba(255,154,60,.12)}
+.t-hero .th-vip.vip-lock{border-radius:99px; padding:9px 16px; font-size:.92rem}
+/* 接下來的比賽：每場一張小卡，上＝日期時間＋過關數，下＝主客・對手；電腦一排放好幾張 */
+.wk3{grid-column:1 / -1; list-style:none; margin:4px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px}
+.wk3 li{position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"d no" "m b"; gap:3px 8px; align-items:center;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:8px 12px; line-height:1.35}
+.wk3 li:not(.wk-off):hover{border-color:#ff9a3c}
+.wk-d{grid-area:d; color:#c9d1dc; font-size:.82rem; white-space:nowrap}
+.wk-d b{color:#fff; font-size:.95rem; margin-left:2px}
+.wk-b{grid-area:b; display:flex; align-items:center; gap:4px; justify-content:flex-end}
+.wk-m{grid-area:m; font-weight:800; font-size:.95rem; min-width:0}
+/* 11/25 晚 Tom：「主・對 XXX」→ 主／客色塊＋vs（客寶藍、主亮橘＝全站客主配色；深色頁首上用實心底白字才看得清楚） */
+.wk-sd{display:inline-block; font-style:normal; font-size:.72rem; font-weight:900; line-height:1.5; padding:0 6px; border-radius:4px; color:#fff; vertical-align:.12em; margin-right:2px}
+.wk-sd.sd-a{background:#1d4ed8} .wk-sd.sd-h{background:#cf4a00}
+.wk-no{grid-area:no; justify-self:end; font-size:.74rem; font-weight:700; color:#9aa4b2; white-space:nowrap}   /* 賽事編號／還沒開盤：最右邊、過關數上面 */
+.wk-go{font-style:normal; color:#ffb86b; font-weight:900; margin-left:2px}
+.wk3 .tml{position:relative; z-index:2}
+@media (max-width:520px){
+  /* 手機：只有「隊名」跟兩顆按鈕並排（按鈕疊在右邊），麵包屑、戰績那行、比賽都佔整寬 → 長隊名、長說明才不會被擠到斷字 */
+  .th3{column-gap:10px; row-gap:8px}
+  .th3-l{display:contents}
+  .th3 .crumb{grid-column:1 / -1; margin-bottom:0}
+  .th3 h1{grid-column:1; grid-row:2; align-self:center; font-size:min(1.4rem, 6vw); text-wrap:balance}   /* 360 寬也放得下 8 個字；真的要換行就平均切兩行 */
+  .th3 h1 small{display:block; margin:2px 0 0}   /* 聯盟標籤放隊名下一行，隊名才有整行（奧克拉荷馬／雷霆不會被拆開） */
+  .th3-cta{grid-column:2; grid-row:2; flex-direction:column; align-self:center}
+  .th3 .t-meta, .th3 .vip-row{grid-column:1 / -1; margin-top:0}
+  .th-cta{padding:8px 12px; font-size:.84rem}
+}
+
+/* ── 球隊頁頁首：隊徽銀色拉絲浮水印（11/25 Tom 從 4 種樣稿選 B1，隊徽置中、電腦手機一樣）──
+   底＝灰階隊徽（保留字和線條），上＝銀色金屬漸層用隊徽形狀裁切、疊上去（overlay），外層加上亮下暗的細陰影＝壓印感；
+   背景原本的紅光換成球隊代表色的微光（--tc，產生器挑亮一點的代表色）。隊徽圖在 assets/logos/（同網站，遮罩才讀得到） */
+.t-hero.th-logo{position:relative; overflow:hidden; background:radial-gradient(42% 120% at 50% 45%, var(--tc), transparent 72%), linear-gradient(135deg,#0f1319 0%,#161b24 60%,#121823 100%)}
+.th-logo > .wrap{position:relative; z-index:1}
+/* 11/25 Tom：隊徽要完整（不被切）、頁首高度統一成湖人那頁的 243px（電腦版）；隊徽大小產生器照每張的長寬算好（--lw／--lh，手機再乘 --ms） */
+.t-hero.th-band.th-logo{min-height:286px}   /* 湖人那頁量到 243～245，取 245 讓每隊一樣高；11/26 最下面多一排頁內按鈕（＋41px）→ 286；沒隊徽的頁（主要聯賽以外的隊）不用撐高 */
+.t-emb{position:absolute; pointer-events:none; left:50%; top:50%; width:var(--lw,220px); height:var(--lh,220px); transform:translate(-50%,-50%) rotate(-10deg); isolation:isolate; opacity:.24;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 -1px 0 rgba(255,255,255,.14))}
+.t-gray, .t-sheen{position:absolute; inset:0}
+/* 隊徽圖的網址寫在 HTML 的 style 上（寫在變數裡的話，相對路徑會被當成從 assets/ 算，指錯資料夾） */
+.t-gray{background-position:center; background-size:contain; background-repeat:no-repeat; filter:grayscale(1) contrast(1.25) brightness(1.15)}
+.t-sheen{-webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; mix-blend-mode:overlay;
+  background:linear-gradient(120deg,#4f555e 0%,#ffffff 22%,#6d737c 40%,#ffffff 54%,#5c626b 72%,#e8ecf0 88%,#50565f 100%)}
+@media (max-width:520px){
+  .t-hero.th-band{min-height:0}   /* 手機：頁首高度照內容（本來就比隊徽高） */
+  .t-emb{width:calc(var(--lw,220px) * var(--ms,1)); height:calc(var(--lh,220px) * var(--ms,1)); opacity:.2}
+}
+
+/* ── 盤口異動榜：點進去看每一次變動（11/25 Tom：原本灰色小字，沒滑過去不知道能點）──
+   變動那一塊整塊是連結（滑過亮紅框）＋一顆紅框按鈕：電腦版靠右對齊（每列同一個位置）；手機版放在「賽事編號」那一行最右邊，不另外多佔一行 */
+.mv-row{display:flex; align-items:center; gap:8px 12px}
+.mv-row .mv-go-d{margin-left:auto}
+.mv-go.mv-go-m{display:none}   /* 兩個 class：要蓋過下面 .mv-go 的 display */
+@media (max-width:640px){
+  .mv-go.mv-go-d{display:none}
+  .mvt td.m small.mv-no{display:flex; justify-content:space-between; align-items:center; gap:8px; margin:2px 0 6px}
+  .mv-go.mv-go-m{display:inline-flex; padding:4px 12px; font-size:.8rem}
+}
+a.mv-link{color:inherit; text-decoration:none; cursor:pointer; transition:border-color .15s, box-shadow .15s}
+a.mv-link:hover{border-color:var(--brand); box-shadow:0 2px 8px rgba(211,32,39,.15)}
+.mv-go{display:inline-flex; align-items:center; white-space:nowrap; border:1.5px solid var(--brand); border-radius:99px; padding:5px 13px;
+  background:#fff; color:var(--brand-deep) !important; font-size:.84rem; font-weight:800; text-decoration:none; transition:background .15s, color .15s}
+.mv-go:hover{background:var(--brand); color:#fff !important}
+.mv-go:focus-visible, a.mv-link:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+
+/* ── 聯賽頁：頁內按鈕埋在黑色區裡＋凍結 ──
+   11/25 晚 Tom：「點按鈕就拉到那個地方，跟官網列表作法一樣」「凍結上方，黑色區域不會動」
+   11/25 深夜 Tom：不要另起一條白色按鈕列、黑色區不能縮小（聯盟標誌會變小）→ 按鈕做成「官方戰績／盤路」那種橫向橢圓，壓在黑色區上
+   顏色：平常＝毛玻璃（半透明白底、白框、白字，壓在聯盟標誌上也看得清楚），跟綠色 LINE、金框 VIP 兩顆行動按鈕一眼分得出來；
+         目前看到的那一塊＝白底紅字（下面分頁按鈕「選到的變實心」同一個邏輯，深色底上反過來）
+   凍結：電腦版整塊黑色區停在主選單下面；手機版黑色區往上捲到只剩按鈕那一條就停住（--lgtop 是負的，由頁面上的小程式量好） */
+.lg-hero{padding-block:16px 16px}
+.lg-hero, .lg-hero.th-logo{position:sticky; top:var(--lgtop, var(--mnh, 46px)); z-index:41}
+.lg-jump{grid-column:1 / -1; min-width:0}
+.lg-jump ul{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+.lg-jump a{display:inline-flex; align-items:center; padding:7px 18px; border-radius:99px; border:1.5px solid rgba(255,255,255,.34); background:rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#eef2f7; font-weight:800; font-size:.92rem; line-height:1.3; text-decoration:none; white-space:nowrap;
+  transition:background .15s, border-color .15s, color .15s}
+.lg-jump a:hover{background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.8); color:#fff}
+.lg-jump a[aria-current="true"]{background:#fff; border-color:#fff; color:var(--brand-deep)}
+.lg-jump a:focus-visible{outline:2px solid #fff; outline-offset:2px}
+@media (max-width:640px){
+  /* 手機：一排左右滑（貼到螢幕邊）；右邊還有按鈕時淡出提示（.more-r，滑到底就拿掉） */
+  .lg-jump ul{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:-24px; padding-inline:24px}
+  .lg-jump ul::-webkit-scrollbar{display:none}
+  .lg-jump.more-r ul{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent); mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .lg-jump a{padding:6px 14px; font-size:.86rem}
+}
+@media (max-width:520px){ .lg-jump ul{margin-inline:-16px; padding-inline:16px} }
+/* ── 球隊頁：黑色區最下面一排頁內按鈕（跟聯賽頁同一種膠囊，.lg-jump）＋往下捲收成一條（11/26 Tom 同意 Claude 建議）──
+   黑色區 245～408px，整塊固定會吃掉三分之一到一半的畫面 → 電腦手機都捲到只剩按鈕那一條就停住（--lgtop 是負的，jumpJs(false) 量好）；
+   停住時那一條左邊出現小隊徽＋隊名（.stuck），一直知道在看哪一隊 */
+.t-hero.tm-hero{position:sticky; top:var(--lgtop, var(--mnh, 46px)); z-index:41; padding-bottom:16px; display:flex; flex-direction:column}
+/* 沒有接下來比賽的隊，內容比較矮、被最小高度撐開 → 按鈕列一樣貼在黑色區最下面（多的空間放在中間），每隊按鈕位置一致 */
+.tm-hero > .wrap{flex:1 1 auto; width:100%; align-content:space-between}
+.tm-jump{display:flex; align-items:center; gap:12px; margin-top:4px}
+.tm-jump ul{flex:1 1 auto; min-width:0}
+.tm-mini{display:none; align-items:center; gap:8px; flex:0 0 auto; min-width:0; color:#fff; font-weight:900; font-size:1rem; line-height:1.2; white-space:nowrap}
+.tm-mini b{overflow:hidden; text-overflow:ellipsis}
+.tm-mini img{flex:0 0 auto; width:26px; height:26px; object-fit:contain; border-radius:6px; background:#fff; padding:2px; box-sizing:border-box}
+.tm-mini img.dk{background:transparent; padding:0}   /* 換成深色底版的隊徽本身是白色，不加白底 */
+.tm-hero.stuck .tm-mini, .lg-hero.stuck .tm-mini{display:flex}
+/* 聯賽頁（11/26 Tom：跟球隊頁一樣，電腦手機都收成一條、左邊放聯盟標誌＋名稱）：標誌有的很寬 → 固定高、寬度照比例；平常按鈕列位置不變 */
+.lg-hero .tm-jump{margin-top:0}
+.tm-mini img.lgm{width:auto; max-width:72px}
+@media (max-width:640px){
+  .tm-mini{max-width:38%; font-size:.9rem}
+  .tm-hero.stuck .tm-jump ul, .lg-hero.stuck .tm-jump ul{margin-left:0; padding-left:0}   /* 手機按鈕列原本貼齊螢幕左邊，停住時左邊讓給隊名 */
+}
+/* ── 12/09 單場頁：五段全部排出來，按鈕放黑色區最下面；往下捲收成只剩按鈕那一條（跟球隊頁同一套 jumpJs(false)），左邊出現賽事編號 ── */
+/* 12/10 Tom：「黑底到加 LINE 領試玩金就好，按鈕分到下一段」→ 按鈕列移出黑色區，自己一條淺色列（.mj-bar.mj-hero，jumpJs 一樣認 .mj-hero），
+   往下捲停在主選單下面、左邊出現賽事編號；黑色區（.mj-top）不再凍結 */
+.mj-bar{position:sticky; top:var(--lgtop, var(--mnh, 46px)); z-index:41; background:#f4f5f7; padding:12px 0; border-bottom:1px solid transparent; transition:box-shadow .15s, border-color .15s}
+.mj-bar.stuck{background:#fff; border-bottom-color:var(--line); box-shadow:0 4px 12px rgba(16,24,40,.08)}
+.mj-bar .mj-jump{margin-top:0}
+.mj-bar .lg-jump a{background:#fff; border-color:#c9d0da; color:#1b2a44; -webkit-backdrop-filter:none; backdrop-filter:none}
+.mj-bar .lg-jump a:hover{background:#fff; border-color:#1b2a44; color:#1b2a44}
+.mj-bar .lg-jump a[aria-current="true"]{background:#1d2430; border-color:#1d2430; color:#fff}
+.mj-bar .lg-jump a:focus-visible{outline-color:#1b2a44}
+.mj-bar .tm-mini{color:#1b2a44}
+.mj-bar + .m-body{padding-top:6px}
+.tm-row{grid-template-columns:44px minmax(0,1fr)} .tm-k{white-space:nowrap}   /* 盤路「不讓分」三個字 40px 放不下、被折成「不讓／分」 */
+.m-body > .m-post{margin-top:0; background:#fff; border-color:var(--line); color:var(--fg)}
+.mj-jump{margin-top:16px}
+/* ── 12/10 Tom：「加 LINE 領試玩金／免費開通 VIP」每頁都看得到 ──
+   手機（≤620）：底部浮動列（#fbar），一打開就在；往下滑自動藏（.is-hide）、往上滑出現。頁首不放（Tom：右上角方塊有點醜）
+   筆電／平板（621～1739）：固定的主選單右邊兩顆（取代原本「已有帳號改指定／立即申辦」）
+   寬螢幕（≥1740）：右側面板（.dock，官網同款），主選單那兩顆收起來；1740＝內容 1280＋兩邊空位放得下 220px 面板，不擠內容
+   VIP 樣式＝黑金＋盾牌打勾（Tom：皇冠像前公司 LOGO 不用）；Tom：LINE 圖示、盾牌要大一點 */
+.vipx{background:linear-gradient(160deg,#2a2c33 0%,#111216 70%); color:#f3d98b; box-shadow:inset 0 0 0 1.5px #c9a24a, inset 0 1px 0 rgba(255,255,255,.12)}
+.vipx b, .vipx .t{background:linear-gradient(180deg,#fff3c4,#e7b94a 60%,#c08f2d); -webkit-background-clip:text; background-clip:text; color:transparent}
+.vipx span:not(.t){color:#e9d8a6}
+.vsh{display:block; flex:0 0 auto}
+/* 12/10 晚 Tom 選④：手指一直點（約 1.1 秒一次）；按鈕本身不晃。
+   12/10 深夜 Tom：上面有跑馬燈還是不夠明顯 → 字改「VIP 解鎖」、金光拿掉、右上角紅色「免費」角標，跟手指同一拍放大縮小（手指按下去、角標跳一下）
+   開過 VIP 彈窗（html.vip-seen）或減少動態就都不動 */
+.vhd{display:block; flex:0 0 auto; width:22px; height:22px; transform-origin:50% 85%; animation:vtap 1.1s ease-in-out infinite}
+@keyframes vtap{0%,45%,100%{transform:translateY(0) scale(1)} 18%{transform:translateY(3px) scale(.86)} 30%{transform:translateY(0) scale(1)}}
+.vipx{position:relative}
+.vfree{position:absolute; top:-9px; right:-6px; z-index:1; padding:1px 7px; border-radius:99px; background:#e03131; color:#fff; border:2px solid #fff;
+  font-style:normal; font-weight:900; font-size:.74rem; line-height:1.45; letter-spacing:.04em; white-space:nowrap; box-shadow:0 2px 6px rgba(224,49,49,.45);
+  cursor:pointer; transform-origin:50% 60%; animation:vpop 1.1s ease-in-out infinite}   /* 12/11 Tom：紅色「免費」也要能點（角標在按鈕裡，點到就是點 VIP） */
+@keyframes vpop{0%,45%,100%{transform:scale(1)} 20%{transform:scale(1.22)} 32%{transform:scale(.96)}}
+html.vip-seen .vhd, html.vip-seen .vfree{animation:none}
+@media (prefers-reduced-motion:reduce){ .vhd, .vfree{animation:none} }
+/* 12/10 深夜 Tom 選 B：按鈕多一行小字寫好處（「VIP 解鎖」＋小字） */
+.vipx .t2{display:flex; flex-direction:column; align-items:flex-start; min-width:0; line-height:1.15; text-align:left}
+.vipx .t2 small{font-size:.68rem; font-weight:800; color:#fff; letter-spacing:0; margin-top:2px; white-space:nowrap}
+.nv-vip .t2 small{font-size:.62rem}
+/* 12/10 深夜 Tom 選 C：跑馬燈裡的金色 VIP 那條 */
+.tk-kv{background:linear-gradient(180deg,#fff2bf,#e0a93a); color:#2b1d00; border-color:#e0a93a}
+.tk-vip .tk-t{color:#f3d98b; font-weight:800}
+.tk-vip .tk-t b{color:#fff}
+/* 12/10 深夜 Tom 選 D：小花泡泡（v3.js 決定何時出現、放哪；箭頭位置 --ax／--ay 也是 v3.js 算） */
+.vbub{position:fixed; z-index:70; width:236px; background:#fff; border:1.5px solid #e7b94a; border-radius:16px; box-shadow:0 8px 28px rgba(16,24,40,.28); animation:vbubin .45s cubic-bezier(.34,1.56,.64,1)}
+.vbub[hidden]{display:none}
+.vbub-go{display:flex; align-items:center; gap:8px; width:100%; padding:10px 30px 10px 10px; border:0; background:none; font:inherit; font-size:.86rem; line-height:1.4; color:#1d2430; text-align:left; cursor:pointer; border-radius:16px}
+.vbub-go img{width:58px; height:58px; flex:0 0 auto; margin:-22px 0 -6px -4px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.vbub-go b{display:block; color:#d9480f; font-size:.8rem}
+.vbub-x{position:absolute; top:2px; right:4px; width:28px; height:28px; border:0; background:none; font-size:1.2rem; line-height:1; color:#8a94a3; cursor:pointer}
+.vbub::after{content:""; position:absolute; width:14px; height:14px; background:#fff; border:1.5px solid #e7b94a; transform:rotate(45deg)}
+.vbub.dn::after{bottom:-8.5px; right:var(--ax,58px); border-top:0; border-left:0}
+.vbub.up::after{top:-8.5px; right:var(--ax,58px); border-bottom:0; border-right:0}
+.vbub.rt::after{right:-8.5px; top:var(--ay,30px); border-bottom:0; border-left:0}
+@keyframes vbubin{from{opacity:0; transform:translateY(8px) scale(.85)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .vbub{animation:none} }
+.mainnav .nv-line, .mainnav .nv-vip{flex:0 0 auto; display:inline-flex; flex-direction:row; align-items:center; gap:6px; padding:6px 14px; border-radius:99px; border:0; font:inherit; font-weight:900; font-size:.9rem; text-decoration:none; white-space:nowrap; margin-left:8px; cursor:pointer}
+.mainnav .nv-line{background:#06c755; color:#fff}
+.nv-line img{width:22px; height:22px; border-radius:5px; display:block}
+.nv-vip .vhd{width:20px; height:20px}
+.mainnav .nv-vip{margin-right:22px; padding-top:4px; padding-bottom:4px}   /* 選單列按鈕矮，角標放在按鈕右上角外面一點，才不會蓋到「解鎖」；兩行字上下內距縮小 */
+.nv-vip .vfree{top:-3px; right:-26px; font-size:.68rem}   /* 選單列往下滑會黏在畫面最上面 → 角標不能超出選單列上緣，不然被切 */
+@media (max-width:620px), (min-width:1740px){ .mainnav .nv-line, .mainnav .nv-vip{display:none} }
+.fbar{display:none}
+@media (max-width:620px){
+  .fbar{position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); box-shadow:0 -4px 14px rgba(16,24,40,.12); border-top:1px solid var(--line); transition:transform .25s ease}
+  .fbar.is-hide{transform:translateY(calc(100% + 6px))}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}   /* 頁尾最後幾行不要被底部那條蓋住 */
+  .fbar a, .fbar button{display:flex; align-items:center; justify-content:center; gap:6px; height:48px; border-radius:12px; border:0; font:inherit; font-weight:900; font-size:.94rem; text-decoration:none; white-space:nowrap; box-sizing:border-box; cursor:pointer; padding:0 6px}
+  .fb-line{background:#06c755; color:#fff}
+  .fb-line img{width:26px; height:26px; border-radius:6px; display:block}
+  .fb-vip .vhd{width:24px; height:24px}
+}
+@media (max-width:620px) and (prefers-reduced-motion:reduce){ .fbar{transition:none} }
+@media (max-width:359px){ .fbar a, .fbar button{font-size:.86rem} .fb-line img{width:22px; height:22px} }
+/* 寬螢幕右側面板（官網 dock-panel 同款） */
+.dock{display:none}
+@media (min-width:1740px){
+  .dock{position:fixed; right:14px; top:max(150px, calc(50% - 170px)); z-index:45; display:block; width:206px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.14); overflow:hidden}
+  .dk-h{display:flex; flex-direction:column; align-items:center; gap:3px; padding:14px 12px 12px; background:var(--surface); border-bottom:1px solid var(--line)}
+  .dk-h img{width:54px; height:54px; display:block}
+  .dk-h small{font-size:.75rem; color:var(--muted); font-weight:700; letter-spacing:.08em}
+  .dk-h b{font-size:1rem; font-weight:900; font-variant-numeric:tabular-nums}
+  .dk-b{display:flex; flex-direction:column; gap:12px; padding:12px}   /* 12px：VIP 鈕的「免費」角標不壓到上面 LINE 鈕 */
+  .dk-b > a, .dk-b > button{display:flex; align-items:center; gap:9px; padding:10px 12px; border-radius:10px; border:0; font:inherit; font-weight:900; font-size:.9rem; text-decoration:none; cursor:pointer; text-align:left}
+  .dk-line{background:#06c755; color:#fff}
+  .dk-line img{width:24px; height:24px; border-radius:6px; display:block}
+  .dk-vip .vhd{width:22px; height:22px}
+  .dk-bet{background:#fff; color:#1d2430; box-shadow:inset 0 0 0 1.5px #c9d0da}
+  .dk-bet:hover{box-shadow:inset 0 0 0 1.5px #1d2430}
+}
+@media (min-width:1740px) and (max-height:620px){ .dk-h{display:none} }   /* 矮螢幕：面板只留按鈕 */
+/* 單場頁：黑底只留一行給已經指定的老客人；盤口區最後面一顆投注鈕 */
+.bet-mini{display:block; width:max-content; max-width:100%; margin:16px auto 0; color:#c9d0da; font-size:.86rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; text-align:center}
+.bet-mini:hover{color:#fff}
+.odds-go{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px}
+.odds-go span{font-weight:800; font-size:.9rem; color:var(--muted)}
+.odds-go a{flex:1 1 auto; max-width:340px; text-align:center; background:#1d2430; color:#fff; font-weight:900; border-radius:10px; padding:11px 14px; text-decoration:none; font-size:.98rem; white-space:nowrap}
+.odds-go a:hover{background:#2c3646}
+/* VIP 彈窗（v3）：上面一條黑金，下面「現在就有／即將開放」＋兩步驟 */
+.vipm3 .vipm-card{--px:20px; --pt:22px}
+.vipm3 .vipm-top{margin:calc(-1 * var(--pt)) calc(-1 * var(--px)) 14px; padding:18px var(--px) 16px; background:linear-gradient(160deg,#2a2c33 0%,#111216 75%); border-bottom:1.5px solid #c9a24a; border-radius:18px 18px 0 0}
+.vipm3 .vipm-x{color:#e9d8a6}
+.vipm3 .vipm-k{display:flex; align-items:center; gap:6px; color:#e7c56a; margin-bottom:6px}
+.vipm3 .vipm-k .vsh{width:18px; height:20px}
+.vipm3 h2{color:#fff3d0}
+.vp-grp{background:#f6f7f9; border-radius:12px; padding:10px 12px; margin-bottom:8px}
+.vp-grp.soon{background:#fff8e1}
+.vp-h{margin:0 0 4px; font-weight:900; font-size:.86rem; color:var(--fg)}
+.vp-h small{margin-left:6px; font-weight:700; color:#8a6a00; font-size:.74rem}
+.vp-ul{margin:0; padding-left:1.2em; font-size:.92rem; line-height:1.6}
+.vp-step{margin:14px 0 6px; font-weight:900; font-size:.95rem; display:flex; align-items:center; gap:8px}
+.vp-step i{font-style:normal; width:22px; height:22px; border-radius:50%; background:#16181d; color:#f3d98b; box-shadow:inset 0 0 0 1px #c9a24a; font-size:.78rem; display:grid; place-items:center; flex:0 0 auto}
+.vp-two{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.vp-two a{display:flex; flex-direction:column; justify-content:center; padding:9px 12px; border-radius:12px; border:1.5px solid #e0b800; background:#fffbe6; color:var(--fg); text-decoration:none; min-height:52px; box-sizing:border-box}
+.vp-two a:hover{background:#fff4c2}
+.vp-two small{font-size:.74rem; color:var(--muted); font-weight:700}
+.vp-two b{font-size:.98rem; font-weight:900; white-space:nowrap}
+.vp-two b em{font-style:normal; color:#b38600}
+.vp-note{margin:4px 0 0; font-size:.76rem; color:var(--muted)}
+@media (max-width:520px){ .vipm3 .vipm-card{--px:16px; --pt:20px} }   /* 跟手機版 .vipm-card 的 padding（20px 16px）一致 */
+
+/* 12/10 Tom 選 A：投注區三層同寬（投注鈕／兩格一樣高／LINE 綠鈕），每格兩行內
+   Tom：「前往投注的顏色很搶，把新註冊跟指定的顏色都搶走了」→ 投注鈕改深色外框；黃色只留給「指定花惹發」（兩格黃框＋黃字證號） */
+.betbox.bb3{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; max-width:520px}
+.bb3 .btn-bet{grid-column:1 / -1; justify-content:center; padding:12px 16px; font-size:1.02rem; border-radius:12px; background:rgba(255,255,255,.08); color:#fff; border:1.5px solid rgba(255,255,255,.42); box-shadow:none}
+.bb3 .btn-bet:hover{background:rgba(255,255,255,.14)}
+.bb3 .bb-card{display:flex; align-items:center; gap:6px; padding:9px 12px; border-radius:12px; border:1.5px solid #FEDE00; background:rgba(254,222,0,.09); color:#fff; text-decoration:none; min-width:0}
+.bb3 .bb-card:hover{background:rgba(254,222,0,.16)}
+.bb3 .bb-card b em{font-style:normal; color:#FEDE00}
+.bb3 .bb-card > span{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1}
+.bb3 .bb-card small{font-size:.74rem; color:#b9c4d6; font-weight:700; line-height:1.3; white-space:nowrap}
+.bb3 .bb-card b{font-size:.98rem; font-weight:900; line-height:1.3; white-space:nowrap}
+.bb3 .bb-card i{font-style:normal; font-size:1.2rem; color:#FEDE00; font-weight:700}
+.bb3 .bb-line{grid-column:1 / -1; display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:12px; background:#06c755; color:#fff; font-weight:900; text-decoration:none; font-size:.98rem}
+.bb3 .bb-line img{border-radius:5px}
+@media (max-width:345px){ .bb3 .bb-card{padding:9px 9px} .bb3 .bb-card b{font-size:.9rem} }   /* 320 寬的小手機「指定93021016」才放得下一行 */
+/* 12/10 Tom 選方案一：單場頁兩隊隊徽放隊名上面（白底圓角，跟球隊頁同一種）；沒隊徽＝吉祥物方塊（小花客、阿發主）
+   「客隊／主隊」小字拿掉 → 隊名左邊「客」「主」角標（顏色沿用 v2.css 黑底那組：客淡藍、主淡橘） */
+.m-teams .tn-b.mj-lg{display:block; width:52px; height:52px; margin:0 auto 8px; padding:6px; border-radius:14px}
+.m-teams .tn-b.mj-masc{padding:0; overflow:hidden}
+.m-teams .tn-b.mj-masc img{object-fit:cover}
+@media (min-width:521px){ .m-teams .tn-b.mj-lg{width:64px; height:64px; border-radius:16px} }
+.mj-teams .tm{align-self:start}   /* 兩邊隊名行數不同時，隊徽還是同一個高度 */
+.mj-teams .tm .t-a::before{content:"客"}   /* 只加在隊名（.tm），比分的 .t-a／.t-h 不加 */
+.mj-teams .tm .t-h::before{content:"主"}
+@media (max-width:520px){ .mj-teams .tm b.ln{font-size:1rem} }   /* 隊名 7 個字以上（BC 阿里斯-塞薩洛尼基）手機縮字，不要疊成五六行 */
+.mj-teams .tm :is(.t-a, .t-h)::before{display:inline-block; font-size:.6em; font-weight:800; line-height:1.45; padding:0 .32em; margin-right:.32em; border-radius:.28em; vertical-align:.2em; letter-spacing:0; font-style:normal}
+/* 12/10 深夜 Tom：單場頁頁首「排序好亂」→ 三種排法選 B：跟首頁卡片同一排、靠左一行（紅色賽事編號＋開賽時間＋標籤）；聯盟不重複（麵包屑有）
+   標籤同一種大小：單場紅底最顯眼，其他都是細框（顏色照全站：未開賽綠、已開賽／場中金）；完賽的結果（讓分主過、大分）放比分下面 */
+.mj-ib{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 18px; color:#d6deea; font-size:.95rem}
+.mj-ib .h4-no{font-size:.95rem; padding:2px 9px}
+.ib-dt{white-space:nowrap} .ib-dt b{color:#fff; font-weight:900; font-size:1.05rem; margin-left:3px}
+.mj-ib :is(.st, .bd){display:inline-flex; align-items:center; height:24px; padding:0 8px; border-radius:6px; font-size:.76rem; font-weight:800; line-height:1; white-space:nowrap; background:transparent; color:#d6deea; box-shadow:inset 0 0 0 1px #4a5363}
+.mj-ib .st.pre{color:#6fe3a2; box-shadow:inset 0 0 0 1px #2f7a52}
+.mj-ib .st.live{color:#ffd27a; box-shadow:inset 0 0 0 1px #8a6a2a}
+.mj-ib .bd-s{background:#d32027; color:#fff; box-shadow:none}
+.mj-ib .bd-l{color:#f1cf5a; box-shadow:inset 0 0 0 1px #8f7a2e}
+/* 12/11：併進 NBA 的「NBA盃」場次標記（灰框、不佔數據色） */
+.bd-cup{background:transparent; color:#3a4048; box-shadow:inset 0 0 0 1px #c9ced6; flex:0 0 auto}
+.mj-ib .bd-cup, .wall .bd-cup, .m-hero .bd-cup{color:#d6deea; box-shadow:inset 0 0 0 1px #3a4250}
+.mj-sc{display:flex; flex-direction:column; align-items:center; gap:8px}
+.mj-rs{display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin:0}
+/* 點隊徽＝點隊名（連到球隊頁）：連結本身不佔版面，隊徽照原本的排法 */
+.tlg{display:contents}
+/* 12/10 深夜 Tom：球隊頁頁首「排序好亂」→ 隊名下面一行戰績＋本季場數（聯盟在麵包屑，不再重複；原本戰績在隊徽下面另一行） */
+.t-hero h1 small.tn-rec{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:6px 0 0; font-size:.95rem; font-weight:700; color:#c9d0da; letter-spacing:0}
+.tn-rec b{color:#fff; font-size:1.15rem; font-weight:900}
+.tn-rec .tn-gp{font-size:.85rem; color:#aab4c3; font-weight:600}
+.tn-rec .st{align-self:center}
+.t-hero .tm-note{font-size:.82rem; color:#aab4c3}
+.mj-hero.stuck .tm-mini{display:flex}
+.mj-no{font-style:normal; background:#c62828; color:#fff; border-radius:6px; padding:2px 7px; font-size:.92rem; font-weight:900}
+.mj-vs{font-size:.95rem}
+.mj-sec{display:grid; gap:16px; min-width:0; scroll-margin-top:calc(var(--hb, 120px) + 10px)}   /* 跟原本分頁 .pane 一樣的間距 */
+.mj-sec > *{min-width:0}
+@media (max-width:640px){
+  .mj-hero.stuck .tm-jump ul{margin-left:0; padding-left:0}
+  .mj-hero .tm-mini{max-width:none}
+  .mj-vs{display:none}   /* 手機停住時只放編號，按鈕才放得下 */
+  .mj-jump a{padding:6px 12px}
+}
+
+/* ── 聯賽頁（11/25 晚，17 個主要聯賽）：頁首沿用球隊頁的 th3 版型（左＝名稱、現況；右＝兩顆按鈕）── */
+.lg-status b{color:#fff}
+.lg-tip{margin:10px 0 0; padding:7px 12px; border-left:3px solid #ffb86b; background:rgba(255,255,255,.07); border-radius:6px; color:#e6ebf2; font-size:.9rem; line-height:1.55}
+.lg-tip b{color:#ffd2a1; margin-right:8px; white-space:nowrap}
+@media (max-width:520px){ .th3 .lg-tip{grid-column:1 / -1; margin-top:0} }
+a.lgl{color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px}
+.lg-sec .lg-h{display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap}
+.lg-h > a{font-weight:800; font-size:.88rem; text-decoration:none; color:var(--brand-deep); white-space:nowrap}
+.lg-sec .qt-wrap + .gl-day{margin-top:14px}
+/* 球隊總表、近期賽果 */
+.lt td{font-weight:800; font-size:.88rem}
+.lt td b{font-weight:900}
+.lgtbl.lt td:first-child{text-align:center}   /* hub.css 的 .lgtbl 第一欄靠左（那是隊名欄）；這裡第一欄是名次／日期 → 跟標題一樣置中 */
+.lt th.l, .lgtbl.lt td.l{text-align:left}       /* 隊名、對戰：標題跟內容都靠左 */
+.lt .lt-no{color:var(--muted); width:2.2em}
+.lt td.lt-t{white-space:nowrap}
+.lt td small.lt-n{display:inline; margin-left:5px}   /* 次數跟百分比同一行，只有連續走勢換行（每列才不會疊三行） */
+.lt td small.r{color:#c0262d} .lt td small.b{color:#1b5fbf} .lt td small.g{color:#2e9d5b}
+.lt.lt-res td small{display:inline; margin-left:6px}    /* 近期賽果：過盤／大小跟線同一行（兩個 class：要蓋過下面的 .lt td small） */
+.lt td.lt-t .tml{color:var(--fg); text-decoration:none}
+.lt td.lt-t .tml:hover{text-decoration:underline}
+.lt td small{display:block; font-size:.7rem; font-weight:800; white-space:nowrap; color:var(--muted)}
+.lt td.r{color:#c0262d} .lt td.b{color:#1b5fbf} .lt td.g{color:#2e9d5b}
+.lt .lt-h{color:#cf4a00} .lt .lt-a{color:#1d4ed8}
+.lt .sk-w{color:#c0262d} .lt .sk-l{color:#1b5fbf}   /* 官方戰績「連勝敗」：連勝紅、連敗藍 */
+.lt-res td.lt-vs{text-align:left; white-space:nowrap}
+.lt-res td.lt-vs i{font-style:normal; color:var(--muted); font-weight:700; margin:0 2px}
+.lt-res td.lt-vs .tml{color:inherit; text-decoration:none}
+@media (max-width:640px){
+  /* 手機：球隊總表藏名次、平均欄，隊名固定在左邊（往右滑還看得到是哪隊）；近期賽果的對戰可換行、過盤／大小放數字下面 */
+  .lt th, .lt td{padding:7px 5px}
+  .lt .lt-no, .lt .lt-avg{display:none}
+  .lt:not(.lt-res) td.lt-t, .lt:not(.lt-res) th.l{position:sticky; left:0; z-index:1; background:#fff; box-shadow:1px 0 0 var(--line)}
+  .lt td{white-space:nowrap}   /* 「15-3」不能拆兩行 */
+  .lt-res .lt-dc{display:none}
+  .lt.lt-res td small{display:block; margin:0}
+  .lt.lt-res td.lt-vs small.lt-dm{display:block; font-size:.72rem}   /* 比下面電腦版的「藏起來」多一層，才蓋得過 */
+  .lt-res td.lt-vs{line-height:1.45}
+  .lt-res td.lt-vs .t-a{display:block}   /* 客隊一行、「vs 主隊」一行 */
+}
+.lt.lt-res td small.lt-dm{display:none}
+/* 官方分區（11/25 晚 Tom：「不夠專業」）：上層＝東區／美國聯盟，下層＝大西洋組／美聯東區；名次區＝左邊色條＋圖例 */
+.lt-g1{margin:16px 0 6px; font-size:1.02rem; font-weight:900; padding-left:10px; border-left:4px solid var(--brand)}
+.lg-sec [data-mpane] > .lt-g1:first-child{margin-top:4px}
+.lt-g2{margin:10px 0 4px; font-size:.88rem; font-weight:900; color:var(--muted)}
+.lt tr.z-po td:first-child{box-shadow:inset 4px 0 0 #1d8a4e} .lt tr.z-pi td:first-child{box-shadow:inset 4px 0 0 #e0a100} .lt tr.z-dn td:first-child{box-shadow:inset 4px 0 0 #c0262d}
+.lz-row{display:flex; flex-wrap:wrap; gap:6px 14px; margin:8px 0 0; font-size:.8rem; font-weight:800; color:var(--muted)}
+.lz::before{content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px}
+.lz.z-po::before{background:#1d8a4e} .lz.z-pi::before{background:#e0a100} .lz.z-dn::before{background:#c0262d}
+.lt td.lt-form{white-space:nowrap} .lt td.lt-form .bead{width:20px; height:20px; font-size:.66rem; margin:0 1px}
+.lt-off{font-weight:800; margin:8px 0}
+/* 疊在一起的分組表（MLB 6 區、NHL 4 組…）同一組欄寬：固定版面，名次 3em、隊名 24%，其他欄平分 → 每張表的欄位上下對齊 */
+table.lt-fx{table-layout:fixed; min-width:600px}
+table.lt-fx th.lt-no{width:3em} table.lt-fx th.l{width:24%}
+@media (max-width:640px){
+  table.lt-fx th.l{width:8.5em}
+  table.lt-fx:not(.lt-ha){min-width:0}   /* 手機：盤路分頁 4 欄放得下 → 不限寬；主客場 7 欄還是左右滑 */
+  table.lt-fx.lt-ha{min-width:560px}
+  /* 官方戰績：手機收起次要欄、整張表放得進螢幕（不用左右滑）；名次留著（官方戰績的名次很重要） */
+  table.lt-fx.lt-o{min-width:0}
+  table.lt-o .lt-sec{display:none}
+  table.lt-o .lt-no.lt-on{display:table-cell; width:1.9rem; padding-left:6px; padding-right:0}
+  table.lt-o th.l{width:7.9rem}   /* 用 rem：th 的字比較小，用 em 會比預期窄（7 個字的隊名會貼到數字） */
+  table.lt-o td.lt-t{overflow:hidden; text-overflow:ellipsis}   /* 8 個字以上（阿爾阿赫利沙巴布）才會出現「…」，不會疊到數字 */
+  table.lt-o td{font-size:.84rem}
+  table.lt-o th, table.lt-o td{padding-left:3px; padding-right:3px}
+  table.lt-o thead th{font-size:.74rem; white-space:normal; line-height:1.25; word-break:keep-all}   /* 「延長敗」放不下就換兩行，不會跟「積分」黏在一起 */
+}
+/* 盤路特性 3 格 */
+.lgk-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+.lgk{display:flex; flex-direction:column; gap:3px; border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#fafbfc}
+.lgk-l{font-size:.82rem; font-weight:800; color:var(--muted)}
+.lgk b{font-size:1.5rem; font-weight:900; line-height:1.2; font-variant-numeric:tabular-nums}
+.lgk b i{font-style:normal; color:var(--muted); font-weight:700; margin:0 2px}
+.lgk small{font-size:.76rem; font-weight:700; color:var(--muted)}
+@media (max-width:640px){ .lgk-row{grid-template-columns:1fr} .lgk b{font-size:1.3rem} }
+/* 小百科 */
+.lg-dl{display:grid; grid-template-columns:auto 1fr; gap:8px 14px; margin:4px 0 0}
+.lg-dl dt{font-weight:900; white-space:nowrap}
+.lg-dl dd{margin:0; line-height:1.7}
+@media (max-width:520px){ .lg-dl{grid-template-columns:1fr; gap:2px} .lg-dl dd{margin-bottom:8px} }
+
+/* ── 賽事表：完賽更明顯（11/25 深夜 Tom：「完賽的是不是應該更明顯，放最後面的比分沒有很 get 到」）──
+   深色「完賽｜客:主」小牌子（贏的那邊白、輸的灰、和局都白）；整列淡灰、賠率變淡（已經不能買了），還沒開打的相對突出 */
+/* 12/11 Tom：主色對調 → 比分牌子改金底（左邊「完賽」深咖啡底金字＝方案 2）；輸的那邊也用深咖啡（淺色會被金底吃掉），贏的更黑更粗 */
+.fin{display:inline-flex; align-items:stretch; border-radius:6px; overflow:hidden; background:#ffd23f; color:#2b2100; box-shadow:inset 0 0 0 1px #e6b400; line-height:1.35; white-space:nowrap; vertical-align:middle; font-variant-numeric:tabular-nums}
+.fin em{display:flex; align-items:center; font-style:normal; font-size:.72rem; font-weight:900; letter-spacing:.04em; padding:0 6px; background:#5c4300; color:#ffd23f}
+.fin-s{display:flex; align-items:center; padding:1px 8px; font-size:.95rem}
+.fin-s b{font-weight:700; color:#5c4300}
+.fin-s b.w, .fin-s b.d{color:#1a1300; font-weight:900}
+.fin-s i{font-style:normal; color:#5c4300; margin:0 3px}
+.q-bd .fin{margin-right:2px}
+tr.grow.is-done > td{background:#f6f7f9}
+tr.grow.is-done td.q-v, tr.grow.is-done td.q-b{opacity:.55}
+.grow3.is-done{background:#f6f7f9}
+/* 12/11：精簡列也標開出的那一格（黑底＋金色 ✓，跟比賽卡一樣），沒開出的變淡 */
+.grow3.is-done .gr-o:not(.win){opacity:.5}
+.grow3.is-done .gr-o.win{background:#1c212b; color:#aeb7c4; position:relative}
+.grow3.is-done .gr-o.win b{color:#fff}
+.grow3.is-done .gr-o.win i.mv.up{color:#ff8787} .grow3.is-done .gr-o.win i.mv.down{color:#69db7c}
+.gr-st .fin{font-size:.95rem; display:flex; width:100%}   /* 精簡列：牌子撐滿最右欄 → 每列一樣寬（「94:109」跟「128:111」左右都對齊） */
+.gr-st .fin-s{flex:1 1 auto; justify-content:center}
+@media (max-width:760px){ .gr-st .fin{display:inline-flex; width:auto; min-width:7.6rem} }   /* 手機：最右欄跟著內容寬 → 給最小寬度 */
+/* 精簡列最右欄原本 70px（只放比分）→ 放得下「完賽｜128:111」；每一列一起加寬，賠率欄才會上下對齊（手機另一套排法不受影響） */
+/*   平板（761～999）隊名欄本來就窄 → 牌子改上下兩層、欄寬 80px（原本 70px），隊名才不會被擠成兩行 */
+@media (min-width:1000px){ .grow.grow3{grid-template-columns:56px 52px minmax(0,1fr) auto 132px} }
+@media (min-width:761px) and (max-width:999px){
+  .grow.grow3{grid-template-columns:56px 52px minmax(0,1fr) auto 80px}
+  .gr-st .fin{flex-direction:column}
+  .gr-st .fin em{justify-content:center; padding:1px 6px}
+  .gr-st .fin-s{justify-content:center}
+}
+
+/* ── 賽事表：找比賽時的日期分頁（games3.js）── */
+.pgames.searching.day-pin .day[hidden]:not(.q-zz){display:none !important}   /* 點了某一天 → 其他天收起來（蓋過 proto.css 的「找的時候四天都列」） */
+.seg button.d-zero{color:#a3acb9}
+/* 日期按鈕拆成兩段（「昨天」「11/24」、「四天」「全部」）：手機（560 以下，hub.css 場數換第二行的同一個斷點）一律折成三行，
+   每顆的場數都在同一條線上（原本「昨天 11/24」要看螢幕寬度才折，「四天全部」不會折 → 數字高低不一） */
+/* 561～760（小平板）找比賽時五顆擠一排會各自亂折 → 賽事表的日期列 760 以下就用手機排法（跟精簡列換排法同一個斷點） */
+.seg .da + .da{margin-left:.3em}
+@media (max-width:760px){
+  .pgames .filters .seg{display:flex; width:100%}
+  .pgames .filters .seg button{flex:1 1 0; min-width:0; padding:6px 4px; font-size:.85rem; line-height:1.35}
+  .pgames .filters .seg button small{display:block; margin-left:0}
+  .seg .da{display:block} .seg .da + .da{margin-left:0}
+}
+.seg button.d-zero[aria-selected="true"]{color:var(--brand-deep)}
+.gm-empty{margin:14px 0 4px; padding:16px 18px; border:1.5px dashed #cfd5de; border-radius:12px; background:#fafbfc}
+.gm-empty p{margin:0; font-weight:900; font-size:1rem}
+.gm-empty .gm-sub{margin-top:6px; font-weight:700; font-size:.9rem; color:var(--muted)}
+.gm-go{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.gm-go button{font:inherit; font-weight:800; font-size:.9rem; border:1.5px solid var(--brand); color:var(--brand-deep); background:#fff; border-radius:99px; padding:6px 14px; cursor:pointer}
+.gm-go button:hover{background:var(--brand); color:#fff}
+
+/* ── 單場頁賠率表下面「其他玩法」（11/25 Tom 勾的，初盤 → 最新）── */
+.mkx{margin-top:14px; padding-top:10px; border-top:1px solid var(--line)}
+.mkx h3{margin:0 0 4px; font-size:1rem; font-weight:900}
+.mkx h3 small{margin-left:8px; font-size:.78rem; color:var(--muted); font-weight:700}
+.mkx-r{display:grid; grid-template-columns:8.5em minmax(0,1fr); gap:6px 12px; align-items:center; padding:8px 0; border-top:1px solid var(--line)}
+.mkx h3 + .mkx-r{border-top:0}
+.mkx-k{font-weight:900; font-size:.9rem; line-height:1.35}
+.mkx-k small{display:block; font-size:.72rem; color:var(--muted); font-weight:700}
+.mkx-o{display:flex; flex-wrap:wrap; gap:8px 10px}
+.mkx-c{display:flex; flex-direction:column; align-items:center; min-width:86px}
+.mkx-c .sd{max-width:none}
+@media (max-width:520px){
+  .mkx-r{grid-template-columns:minmax(0,1fr)}
+  .mkx-c{min-width:0; flex:0 1 calc(33.333% - 7px)}
+  .mkx-c .od{width:100%; max-width:none}
+}
+
+/* ── VIP 鎖點按鈕（單場頁盤口卡、球隊頁頁首）＋就地彈窗（11/24 Tom 拍板） ── */
+.vip-row{margin:12px 0 0}
+.vip-lock{display:inline-flex; align-items:center; gap:6px; font:inherit; font-weight:800; font-size:.88rem; line-height:1.3; border-radius:99px; padding:7px 14px; cursor:pointer; border:1px solid #e3b07a; background:#fff7ef; color:#a54700}
+.vip-lock:hover{background:#ffeedd}
+.vip-lock:focus-visible{outline:2px solid #ff9a3c; outline-offset:2px}
+.t-hero .vip-lock{border-color:#ff9a3c; background:transparent; color:#ffb86b}
+.t-hero .vip-lock:hover{background:rgba(255,154,60,.12)}
+.vipm{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:16px}
+.vipm[hidden]{display:none}
+.vipm-bg{position:absolute; inset:0; background:rgba(9,12,17,.62); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.vipm-card{position:relative; width:100%; max-width:440px; max-height:calc(100vh - 32px); overflow:auto; background:#fff; color:var(--fg); border-radius:18px; padding:22px 20px 16px; box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.vipm-x{position:absolute; top:8px; right:10px; width:36px; height:36px; border:0; background:none; font-size:1.5rem; line-height:1; color:var(--muted); cursor:pointer}
+.vipm-k{margin:0 0 4px; font-size:.78rem; font-weight:900; color:#d32027; letter-spacing:.06em}
+.vipm-card h2{margin:0 0 6px; padding-right:28px; font-size:1.22rem; font-weight:900; line-height:1.4}
+.vipm-sub{margin:0 0 12px; font-size:.9rem; color:var(--muted)}
+.vipm-sub b{color:var(--fg)}
+.vipm-sub .ld{display:inline-block}
+.vipm-list{list-style:none; margin:0 0 14px; padding:0; counter-reset:v; display:flex; flex-direction:column; gap:8px}
+.vipm-list li{counter-increment:v; position:relative; padding:9px 12px 9px 42px; background:#f6f7f9; border-radius:12px; font-size:.92rem; line-height:1.5}
+.vipm-list li::before{content:counter(v); position:absolute; left:12px; top:10px; width:20px; height:20px; border-radius:50%; background:#d32027; color:#fff; font-size:.74rem; font-weight:900; display:grid; place-items:center}
+.vipm-list b{display:block; font-weight:900}
+.vipm-list small{display:block; color:var(--muted); font-size:.8rem}
+.vipm-list em{display:inline-block; margin-top:4px; font-style:normal; font-size:.72rem; font-weight:800; color:#8a6a00; border:1px solid #d9b341; border-radius:99px; padding:0 8px}
+.vipm-main{display:flex; align-items:center; justify-content:center; gap:8px; background:#06c755; color:#fff; font-weight:900; font-size:1rem; text-decoration:none; border-radius:12px; padding:12px 14px}
+.vipm-main img{width:24px; height:24px; border-radius:6px}
+.vipm-main:focus-visible, .vipm-two a:focus-visible{outline:2px solid #ff9a3c; outline-offset:2px}
+.vipm-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-top:8px}
+.vipm-two a{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:1px solid var(--line); border-radius:12px; padding:8px 6px; text-decoration:none; color:var(--fg); font-weight:900; font-size:.86rem}
+.vipm-two small{color:var(--muted); font-weight:700; font-size:.74rem}
+.vipm-warn{margin:12px 0 0; font-size:.76rem; font-weight:800; color:var(--muted); text-align:center}
+html.vipm-open, html.vipm-open body{overflow:hidden}
+
+@media (max-width:520px){
+  .vipm{align-items:flex-end; padding:0}   /* 手機：從下面滑上來的卡片 */
+  .vipm-card{max-width:none; border-radius:18px 18px 0 0; max-height:90vh; padding:20px 16px calc(14px + env(safe-area-inset-bottom))}
+}
+@media (max-width:760px){
+  .pts3 li{grid-template-columns:minmax(0,1fr); gap:2px}   /* 手機：標題放上面，內容整行寬 */
+  .gl3 .sec-h h2 small{display:block; margin:4px 0 0}
+  .qt .q-tip{grid-area:b}
+  .qt .q-tip:empty{display:none}
+}
+
+/* ── 球隊數據頁 teams.html（11/26 Tom：主選單多一項，讓客人知道可以一隊一隊看）：球種 → 聯盟 → 球隊 ── */
+.td-sp h2 .ball{font-style:normal; margin-right:6px}
+.td-sps{margin:0 0 14px}   /* 球種按鈕：賽事表同一款（hub.css .chips-f）；跟搜尋列的「球種」連動 */
+.td-sps .ball{font-style:normal}
+/* 手機：球種按鈕 5 顆（全部＋四種球）會掉一顆到第二排 → 一排平均分（賽事表、球隊數據一起，兩頁一致；棒球季賽事表也是 5 顆） */
+@media (max-width:640px){
+  .td-sps, .pgames .filters .chips-f:not(.flags){display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr)}
+  .pgames .filters .chips-f:not(.flags){flex:1 1 100%; width:100%}   /* 賽事表這排在 .filters（flex）裡，不撐滿會縮成內容寬 */
+  .td-sps button, .pgames .filters .chips-f:not(.flags) button{padding:4px 2px; white-space:nowrap; text-align:center}
+}
+/* 搜尋列（11/26 Tom：跟賽事表一致）＝賽事表同一條 .qbar（v2.css），手機兩排：隊伍放第一排第三格 */
+@media (max-width:760px){ .qbar #td-t{grid-column:3; grid-row:1} }
+.td-lg{padding:14px 0; border-top:1px solid var(--line)}
+.td-sp > h2 + .td-lg{border-top:0; padding-top:6px}
+.td-lgh{display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin-bottom:8px}
+.td-lgh h3{margin:0; font-size:1.1rem; font-weight:900}
+.td-lgo{height:26px; width:auto; max-width:72px; object-fit:contain; border-radius:6px; background:#fff; padding:2px; box-sizing:border-box; border:1px solid var(--line)}
+.td-lgo.dk{background:#1b2230; border-color:#1b2230}   /* 深色底版的標誌本身是白色 → 襯深色底 */
+.td-n{font-size:.82rem; font-weight:800; color:var(--muted)}
+/* 「看 NBA 聯盟頁」（11/26 Tom：原本淡粉紅小膠囊看不出能點）→ 深色實心按鈕＋紅色圓箭頭，滑過變紅、浮起來 */
+.td-lgn{display:inline-flex; align-items:center; gap:10px; color:var(--fg); text-decoration:none}
+.td-lgn:hover h3{text-decoration:underline; text-underline-offset:4px}
+.td-go{display:inline-flex; align-items:center; gap:8px; margin-left:6px; padding:6px 6px 6px 16px; border-radius:99px; background:#1b2230; color:#fff; font-weight:900; font-size:.92rem; line-height:1.2; text-decoration:none; white-space:nowrap;
+  box-shadow:0 2px 6px rgba(15,20,30,.2); transition:background .15s, transform .15s, box-shadow .15s}
+.td-go i{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--brand); color:#fff; font-style:normal; font-size:1.05rem; line-height:1; padding-bottom:2px; box-sizing:border-box; transition:background .15s, color .15s}
+.td-go:hover{background:var(--brand); transform:translateY(-1px); box-shadow:0 6px 14px rgba(211,32,39,.3)}
+.td-go:hover i{background:#fff; color:var(--brand)}
+.td-go:focus-visible{outline:3px solid var(--fg); outline-offset:2px}
+.td-desc{font-size:.82rem; font-weight:800; color:var(--muted)}
+.td-g{margin:10px 0 6px; font-size:.84rem; font-weight:900; color:var(--muted)}
+.td-ts{display:grid; grid-template-columns:repeat(auto-fill, minmax(176px, 1fr)); gap:6px}
+.td-t{display:flex; align-items:center; gap:8px; min-width:0; padding:7px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--fg); font-weight:800; font-size:.92rem; line-height:1.3; text-decoration:none}
+.td-t:hover{border-color:var(--brand); color:var(--brand-deep); box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.td-t img{flex:0 0 auto; width:22px; height:22px; object-fit:contain}
+.td-t img.dk{background:#1b2230; border-radius:5px; padding:2px; box-sizing:border-box}
+.td-t span{min-width:0}   /* 長隊名換行，不切掉 */
+.td-x{margin-top:6px; padding-top:12px; border-top:1px solid var(--line)}
+.td-x summary{cursor:pointer; font-weight:900; font-size:1rem}
+.td-x summary small{margin-left:8px; font-size:.78rem; font-weight:800; color:var(--muted)}
+.td-x[open] summary{margin-bottom:4px}
+.td-lgx .td-lgh h3{font-size:.98rem}
+@media (max-width:640px){
+  .td-ts{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .td-t{gap:6px; padding:7px 8px; font-size:.86rem}
+  .td-t img{width:20px; height:20px}
+  .td-go{margin-left:0}
+  .td-desc{flex-basis:100%}   /* 手機：按鈕換到下一行，說明再下一行 */
+  .td-x summary small{display:block; margin:2px 0 0}
+}
+/* 主選單 6 項（多了「球隊數據」）：821～845 寬放不下、最後一項被切 → 「已有帳號改指定」提早到 860 以下收起來（原本 820） */
+@media (max-width:860px){ .mainnav .cta-sub{display:none} }
+/* PK 路單的和局（11/26 Tom：「和也是一種結果」→ 自己一格）：綠色，跟珠子、圖例一樣；首頁焦點卡是深色底 */
+.ring.g{border-color:#2e9d5b; color:#2e9d5b}
+.wt .ring.g, .fx .ring.g{border-color:#3fcf7f; color:#7ee0a6}
+/* ── 賽事表、球隊數據：往下捲黑色區收成一條、只留搜尋列（11/26 Tom：「那一塊做得超棒，這兩頁也要」）──
+   跟球隊頁、聯賽頁同一套 jumpJs：.hero-bar＝留下來的那一條；左邊頁名（.tm-mini）收起來才出現；
+   搜尋列下面的「找到幾場」「直達卡」也一起留著（jumpJs 會重量）；--hb＝那一條的下緣，捲到列表時不要被蓋住 */
+.t-hero.qb-hero{padding-bottom:14px}
+.hero-bar{display:flex; align-items:center; gap:14px; margin-top:14px}
+.hero-bar .qbar, .gm-hero .hero-bar .qbar{flex:1 1 auto; min-width:0; margin:0}
+.qb-hero.stuck .tm-mini{display:flex; font-size:1.05rem}
+.qb-hero .qb-n{margin-top:8px}
+.qb-hero .qb-card{margin-top:8px}
+.pgames, #td-list, .td-sp, .td-lg{scroll-margin-top:calc(var(--hb, 120px) + 10px)}
+/* 窄一點的電腦（≤1000）加了頁名會把「清除」擠到下一行；手機搜尋列已經兩排 → 頁名不放（上方主選單有紅底線標著在哪一頁） */
+@media (max-width:1000px){ .qb-hero.stuck .tm-mini{display:none} }
+/* 761～779 寬「清除」原本就會掉到第二排（收起來的黑條變兩排高）→ 搜尋框起始寬度 220 → 180（還是會撐滿剩下的空間） */
+@media (min-width:761px) and (max-width:800px){ .qbar .psearch{flex-basis:180px} }
+/* 「率」比同聯盟平均高很多／低很多（11/26 Tom；hvCls）：紅＝高（偏過／大／單／勝）、藍＝低，跟珠子同一套顏色；
+   .hv2＝差很多（有底色）、.hv1＝差一些（只有字變色）；場數算進去了，所以同樣 70%，場數少的可能不上色 */
+.hv1.hi, .hv2.hi{color:#c0262d}
+.hv1.lo, .hv2.lo{color:#1b5fbf}
+.hv2{padding:1px 6px; border-radius:6px; font-weight:900}
+.hv2.hi{background:#fde4e4}
+.hv2.lo{background:#e2ecfb}
+/* 聯賽頁「盤路」：手機也放平均過盤分差、平均超出大小分（11/26 Tom）→ 這張表手機改成可以往右滑，隊名欄固定在左邊 */
+@media (max-width:640px){
+  table.lt-fx.lt-pp{min-width:540px}
+  table.lt-pp .lt-avg{display:table-cell}
+}
+/* 11/27 Tom：賽事表「還沒開盤」（官方預告表＋公開賽程）：灰底虛線框、整列不能點，隊名照樣連球隊頁；排在同聯盟已開盤那張表下面 */
+.gm-off{list-style:none; margin:6px 0 0; padding:0; background:#f6f7f9; border:1px dashed #cfd5dd; border-radius:10px; overflow:hidden}
+.gm-off li.grow{display:grid; grid-template-columns:52px minmax(0,1fr); grid-template-areas:none; column-gap:12px; align-items:center;
+  padding:8px 10px; border:0; border-top:1px dashed #e1e5ea; background:none; cursor:default; font-size:.86rem}
+.gm-off li.grow:first-child{border-top:0}
+.gm-off li.grow:hover{background:none}
+/* 時間＋下面「還沒開盤」＝跟上面報價表的時間＋賽事編號同一個位置（開盤後就換成編號） */
+.go-t{white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--muted)}
+.go-t b{display:block; font-size:.95rem; font-weight:800}
+.go-t small{display:block; font-size:.7rem; font-weight:800; color:#8a94a3; line-height:1.35}
+.go-m{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-width:0}
+.gm-off .q-vs{color:#4b5563}
+.gm-off .q-vs b{white-space:nowrap}
+.gm-off .q-vs i{font-style:normal; color:var(--muted); font-size:.72rem; margin:0 5px}
+@media (max-width:760px){
+  .gm-off li.grow{grid-template-columns:46px minmax(0,1fr); column-gap:10px; padding:10px 12px}
+  .go-t small{font-size:.66rem; letter-spacing:-.02em}
+}
+
+/* 11/27 Tom：賽事表「讓人看得出來可以點」——隊名做成連結樣、整列右邊給「看分析 ›」、頂部一行可關提示 */
+/* 一、隊名：平常就帶虛線底線＝看得出來能點（手機沒有滑過的效果，更需要），滑過或聚焦變實線品牌色 */
+.q-vs .tml{text-decoration:underline; text-decoration-style:dotted; text-decoration-color:#b9c0c9; text-decoration-thickness:1px; text-underline-offset:3px}
+.q-vs .tml:hover{text-decoration-style:solid; text-decoration-color:var(--brand)}
+/* 二、整列右邊的「完整分析 ›」膠囊：平常淡紅底品牌字（完賽＝淡灰），整列滑過時實心紅反白＝提示這一整列可以點 */
+.q-go{display:inline-flex; align-items:center; gap:2px; margin-left:8px; padding:1px 9px; border:1px solid #f0cfd1; border-radius:999px;
+  background:#fcecec; color:var(--brand); font-size:.72rem; font-weight:800; white-space:nowrap; vertical-align:middle}
+.qt tr.grow:hover .q-go{background:var(--brand); border-color:var(--brand); color:#fff}
+.qt tr.grow.is-done .q-go{color:var(--muted); border-color:#e1e5ea; background:#f1f3f6}
+@media (max-width:760px){ .q-go{margin-left:0; margin-top:3px} }
+/* 三、頂部提示條：一行、可關（關了用瀏覽器記住，老客人不再看到） */
+.q-howto{display:flex; align-items:center; gap:8px; margin:0 0 10px; padding:9px 12px; font-size:.82rem; color:#4a5663;
+  background:#fdf6e9; border:1px solid #f0e2c4; border-radius:10px; line-height:1.5}
+.q-howto .q-howto-t{flex:none; font-weight:900; color:var(--brand-deep); background:#fcecc9; padding:1px 8px; border-radius:999px; font-size:.72rem}
+.q-howto b{color:var(--fg)}
+.q-howto-x{flex:none; margin-left:auto; width:22px; height:22px; border:0; border-radius:50%; background:#f0e2c4; color:#7a6a3f;
+  font-size:1rem; line-height:1; cursor:pointer}
+.q-howto-x:hover{background:#e6d3a3}
+@media (max-width:520px){ .q-howto{align-items:flex-start} .q-howto-x{margin-top:-1px} }
+
+/* ── 12/08 放到手機桌面（PWA；pwa.js）── */
+.pwa-bar{display:flex; align-items:center; gap:10px; padding:9px 12px 9px 14px; background:#0f2747; color:#fff; border-bottom:3px solid #cf4a00}
+.pwa-bar[hidden]{display:none}
+.pwa-bar img{flex:0 0 auto; width:44px; height:44px; border-radius:10px}
+.pwa-bar p{flex:1 1 auto; min-width:0; margin:0; line-height:1.35}
+.pwa-bar b{display:block; font-size:.95rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pwa-bar span{display:block; font-size:.74rem; opacity:.82; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pwa-go{flex:0 0 auto; border:0; border-radius:999px; background:#cf4a00; color:#fff; font:inherit; font-weight:900; font-size:.9rem; padding:9px 14px; cursor:pointer; white-space:nowrap}
+.pwa-x{flex:0 0 auto; border:0; background:none; color:#fff; opacity:.7; font-size:1.5rem; line-height:1; padding:4px 4px 6px; cursor:pointer}
+.pwa-guide{position:fixed; inset:0; z-index:210; display:flex; align-items:flex-end; justify-content:center; background:rgba(9,12,17,.6)}
+.pwa-guide[hidden]{display:none}
+.pg-card{position:relative; box-sizing:border-box; width:100%; max-width:480px; background:#fff; color:#16191d; border-radius:18px 18px 0 0;
+  padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px)); box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+@media (min-width:700px){ .pwa-guide{align-items:center} .pg-card{border-radius:18px} }
+.pg-x{position:absolute; top:8px; right:10px; border:0; background:none; font-size:1.7rem; line-height:1; color:#7a828e; padding:4px 6px; cursor:pointer}
+.pg-h{display:flex; align-items:center; gap:12px; margin:0 26px 12px 0}
+.pg-h img{flex:0 0 auto; border-radius:12px}
+.pg-h b{display:block; font-size:1.06rem; font-weight:900}
+.pg-h span{display:block; font-size:.82rem; color:#5b636e; line-height:1.5}
+.pg-steps{margin:0; padding:0; list-style:none}
+.pg-steps[hidden]{display:none}
+.pg-steps li{display:flex; align-items:flex-start; gap:11px; padding:11px 0; border-top:1px solid #eef0f3}
+.pg-steps li i{flex:0 0 26px; height:26px; border-radius:50%; background:#cf4a00; color:#fff; font-style:normal; font-weight:900; font-size:.85rem; display:grid; place-items:center}
+.pg-steps li span{font-size:.98rem; line-height:1.6}
+.pg-steps b{color:#1d4ed8}
+.pg-steps svg{width:21px; height:21px; vertical-align:-5px; color:#1d4ed8}
+.pg-steps small{display:block; color:#5b636e; font-size:.8rem; line-height:1.5}
+.pg-steps p{margin:4px 0 10px; font-size:.95rem; line-height:1.7}
+.pg-open{display:block; text-align:center; background:#06c755; color:#fff !important; border-radius:12px; padding:12px; font-weight:900; text-decoration:none; margin:0 0 8px}
+.pg-open[hidden]{display:none}
+.f-links .f-pwa{border:0; background:none; padding:0; font:inherit; color:#fff; font-weight:700; cursor:pointer}
+.f-links .f-pwa[hidden]{display:none}
+
+/* ── 12/08 盤口梯子圖（單場頁 NBA：讓分／大小「每一條線」＋賠率，一張圖；連線由 hub.js 畫）── */
+.lad-sum{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; background:#fff8e6; border:1px solid #f0dca8; border-radius:10px; padding:8px 10px; margin:4px 0 8px; font-size:.92rem}
+.lad-sum b{font-weight:900}
+.lad-sum .ar{color:#8a5a00; font-weight:900}
+.lad-sum small{flex-basis:100%; color:#6b5a2e; font-size:.78rem; line-height:1.5}
+.ladbox{position:relative; overflow-x:auto; -webkit-overflow-scrolling:touch}
+.ladbox svg.lk{position:absolute; left:0; top:0; pointer-events:none; overflow:visible; z-index:1}
+.lt{border-collapse:separate; border-spacing:7px 5px; margin-left:-7px; font-variant-numeric:tabular-nums}
+.lt th,.lt td{padding:0; text-align:center; vertical-align:middle}
+.lt thead th{font-size:.68rem; color:var(--muted); font-weight:600; line-height:1.3; min-width:54px; padding:2px 0}
+.lt thead th b{display:block; color:var(--fg); font-size:.74rem; font-weight:800; white-space:nowrap}
+.lt thead th small{display:block; font-size:.64rem}
+.lt thead th.now b{color:#fff; background:#16191d; border-radius:5px; padding:1px 3px}
+.lt .sticky{position:sticky; left:0; z-index:3; background:#fff; font-weight:900; font-size:.8rem; white-space:nowrap; text-align:left; padding-right:4px;
+  box-shadow:8px 0 0 #fff, 14px 0 8px -7px rgba(0,0,0,.22)}
+.lt tr.open .sticky{color:#8a5a00}
+.lt td{min-width:54px; height:46px; border-radius:7px}
+.lt td.lc{background:#f1f2f5}
+.lt td.lm{background:#fff; box-shadow:inset 0 0 0 2.5px #16191d}
+.lt td span{display:block; font-size:.84rem; line-height:1.3}
+.lad-hc .kA{color:#cf4a00; font-weight:800} .lad-hc .kB{color:#1d4ed8}
+.lad-ou .kA{color:#d32027; font-weight:800} .lad-ou .kB{color:#1b5fbf}
+/* 12/09 足球冰球三路讓分：每格三個數字（上主、中和、下客），格子加高；和局灰（跟不讓分走勢圖的和局線同色） */
+.lad-h3 .lt td{height:62px}
+.lad h2 small.lad-k{display:inline-block; white-space:nowrap}   /* 「上＝主、下＝客」放不下就整句換行，不拆兩半 */
+.lad-h3 h2 small.lad-k{display:block; margin:5px 0 0}   /* 三路那句比較長：一律放標題下一行、靠左對齊 */
+.lad-h3 .kD{color:#6b7280}
+.lt td .ch{font-weight:900; text-decoration:underline; text-decoration-thickness:2px}
+.lt tr.open td{border:1.5px dashed #f5d48a}
+.lt tr.open td.lc{border-color:#f5a300}
+
+/* ── 12/08「‹ 上一頁」：主選單最左邊（選單黏在頂端，捲到哪都看得到；放到手機桌面後沒有瀏覽器上一頁鍵就靠它）── */
+.mainnav .nav-back{flex:0 0 auto; display:flex; align-items:center; gap:1px; margin-right:2px; padding:5px 11px 5px 7px; border-radius:99px;
+  border:1.5px solid #cfd4db; background:#fff; color:var(--fg); font-size:.86rem; font-weight:800; text-decoration:none; white-space:nowrap}
+.mainnav .nav-back b{font-size:1.25rem; line-height:1; margin-top:-2px; font-weight:900}
+.mainnav .nav-back:active{background:#f1f2f5}
+.mainnav .nav-back[hidden]{display:none}
+@media (hover:hover){ .mainnav .nav-back:hover{border-color:var(--fg)} }
+/* 12/10 晚 Tom 選 A：手機選單列的「‹ 上一頁」縮小，省下的位置讓選單多露一格；「上一頁」三個字留給讀螢幕軟體
+   12/11 Tom：「‹」小圓鈕陌生客人會以為「往左還有東西可以滑」→ 選 C：箭頭「←」＋下面一行小字「返回」（像手機 App 的按鈕），寬度跟小圓鈕差不多 */
+.mainnav .nav-back .nb-m{display:none}
+@media (max-width:820px){
+  .mainnav .nav-back{flex-direction:column; justify-content:center; gap:0; padding:3px 9px; border-radius:12px; line-height:1}
+  .mainnav .nav-back b{display:none}
+  .mainnav .nav-back .nb-m{display:flex; flex-direction:column; align-items:center; font-style:normal; font-size:1.05rem; font-weight:900; line-height:1}
+  .mainnav .nav-back .nb-m small{font-size:.64rem; font-weight:800; margin-top:1px}
+  .mainnav .nav-back .nb-t{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+}
+
+/* ── 12/08 Tom 選 C：球隊頁頁首隊名左邊彩色隊徽＋「城市／隊名」兩行（足球一行）；背景浮水印比原本亮 ──
+   原本的銀色拉絲浮水印：灰階＋透明 76%，深色隊徽（熱火、洋基、國王）幾乎看不到 → 隊徽改放隊名旁邊（彩色、白色圓角底），浮水印留著當裝飾、調亮 */
+.tm-hero .t-emb{opacity:.36; filter:brightness(1.45) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 -1px 0 rgba(255,255,255,.14))}
+@media (max-width:520px){ .tm-hero .t-emb{opacity:.32} }
+.t-hero h1.tn-h{display:flex; align-items:center; gap:11px; text-wrap:initial}
+.tn-b{flex:0 0 auto; width:56px; height:56px; padding:6px; box-sizing:border-box; border-radius:15px; background:#fff; box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.tn-b img{display:block; width:100%; height:100%; object-fit:contain}   /* 瘦高的隊徽（門興菱形）也整個縮進框裡 */
+.tn-b.dk{background:#1d2430; box-shadow:0 0 0 1.5px rgba(255,255,255,.25), 0 3px 12px rgba(0,0,0,.4)}   /* 給深色底用的白色隊徽（尤文、楓葉）：白框會看不到 */
+/* 隊名欄＝容器：字級＝min(原本大小, 欄寬÷字數)，放得下就原大小、放不下才縮（360 寬手機隊名欄只有約 86px）
+   舊瀏覽器不支援 cqi 就用上一行的 vw 估算（手機上隊名欄寬≈畫面寬−274px） */
+.tn-t{flex:1 1 0; min-width:0; container-type:inline-size; display:flex; flex-direction:column; line-height:1.15}
+.tn-c{--b:.86rem; font-size:var(--b); font-size:min(var(--b), calc(100cqi / (var(--n) + .6))); font-weight:700; color:#c9d1db; letter-spacing:.06em; white-space:nowrap}
+.tn-n{--b:1.55rem; font-size:var(--b); font-size:min(var(--b), calc(100cqi / (var(--n) + .3))); font-weight:900; color:#fff; white-space:nowrap}
+.tn-n.one{--b:1.4rem}
+.t-hero .tn-t small{display:block; margin:4px 0 0}
+@media (max-width:520px){
+  .tn-c{font-size:min(var(--b), calc((100vw - 274px) / (var(--n) + .6))); font-size:min(var(--b), calc(100cqi / (var(--n) + .6)))}
+  .tn-n{font-size:min(var(--b), calc((100vw - 274px) / (var(--n) + .3))); font-size:min(var(--b), calc(100cqi / (var(--n) + .3)))}
+}
+@media (max-width:374px){ .tn-b{width:50px; height:50px; padding:5px; border-radius:13px} .t-hero h1.tn-h{gap:9px} }   /* 最窄的手機隊徽小一點，隊名多一點位置 */
+@media (min-width:521px){
+  .tn-b{width:66px; height:66px; border-radius:17px}
+  .tn-c{--b:1rem}
+  .tn-n{--b:2rem} .tn-n.one{--b:1.8rem}
+}
+
+/* ── 12/08 首頁改版（Tom：「豐富到眼球不知該怎麼聚焦」→ oddsforge 每日精選＋台灣運彩官網手機版融合）──
+   深色牆只留跑馬燈＋標題＋膠囊；下面白底一場一張卡：紅編號＋過關數＋時間｜客主兩隊｜不讓分大灰鈕（點了進過關單）｜讓分大小＋⚡🔥｜點開看重點 */
+.h4-wall{padding-bottom:0 !important}
+.h4-top{padding-top:14px !important; padding-bottom:14px !important}
+.h4-h{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.h4-h h1{margin:0; font-size:1.5rem; font-weight:900; color:#fff; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.h4-h h1 small{font-size:.82rem; font-weight:700; color:#9aa4b2}
+.h4-find{flex:0 0 auto; width:42px; height:42px; border-radius:12px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#e6ebf1; display:grid; place-items:center; cursor:pointer}
+.h4-find[aria-expanded="true"]{background:#fff; color:#12151c; border-color:#fff}
+.h4-sub{margin:4px 0 0; font-size:.8rem; color:#9aa4b2}
+.h4-lead{margin:6px 0 0; font-size:.9rem; color:#d5dbe3}
+.h4-lead b{color:#ffb86b}
+.h4-fp{margin-top:12px}
+.h4-fp[hidden]{display:none}
+.h4-chips{display:flex; gap:8px; overflow-x:auto; margin:12px -16px 0; padding:0 16px 2px; scrollbar-width:none}
+.h4-chips::-webkit-scrollbar{display:none}
+.h4-chip{flex:0 0 auto; height:36px; padding:0 14px; border-radius:99px; border:1px solid rgba(255,255,255,.24); background:transparent; color:#e6ebf1; font:inherit; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap}
+.h4-chip b{color:#8f99a7; font-weight:800}
+.h4-chip[aria-pressed="true"]{background:#fff; color:#12151c; border-color:#fff}
+.h4-chip[aria-pressed="true"] b{color:#e07b00}
+.h4-list{background:#f4f5f7; padding:14px 0 28px}
+.h4-list .h4-in{max-width:780px; padding-left:12px; padding-right:12px}
+.h4-g[hidden]{display:none}
+.h4-sec{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; margin:4px 4px 8px; font-size:1rem; font-weight:900; color:#12151c}
+.h4-sec small{font-size:.76rem; font-weight:600; color:#6b7280}
+.h4-g + .h4-g .h4-sec{margin-top:18px}
+.h4c{background:#fff; border-radius:14px; box-shadow:0 0 0 1px rgba(16,24,40,.07), 0 1px 3px rgba(16,24,40,.05); margin-bottom:10px; overflow:hidden}
+.h4c[hidden]{display:none}
+.h4c.h4-fx{box-shadow:0 0 0 1.5px rgba(240,138,0,.55), 0 1px 3px rgba(16,24,40,.05)}
+.h4c > summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:10px; row-gap:9px; padding:11px 12px}
+.h4c > summary::-webkit-details-marker{display:none}
+.h4-meta{grid-column:1 / -1; display:flex; align-items:center; gap:7px; font-size:.8rem; color:#6b7280; min-width:0}
+.h4-no{font-style:normal; background:#b3261e; color:#fff; font-weight:700; font-size:.82rem; padding:1px 7px; border-radius:6px; font-variant-numeric:tabular-nums; line-height:1.5}
+.h4-ps{font-style:normal; background:#c4c7cc; color:#fff; font-weight:700; font-size:.82rem; padding:1px 6px; border-radius:6px; line-height:1.5}
+.h4-ps.two{background:#ec9a4a}
+.h4-no.sm, .h4-ps.sm{font-size:.7rem; padding:0 5px}
+.h4-dt{white-space:nowrap} .h4-dt b{color:#12151c; font-weight:800; font-size:.9rem}
+.h4-lgn{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.h4-f, .h4-lv{flex:0 0 auto; font-style:normal; font-size:.68rem; font-weight:800; padding:1px 6px; border-radius:5px; line-height:1.5}
+.h4-f{background:#f08a00; color:#fff}
+.h4-lv{background:#fff5d6; color:#9a6b00}
+/* 12/09 Tom：「走勢圖三個字取消，『看重點＋箭頭』變紅色字」 */
+.h4-more{margin-left:auto; flex:0 0 auto; display:flex; align-items:center; gap:6px; font-size:.76rem; font-weight:800; color:#d32f2f; white-space:nowrap}
+.h4-more .chev{width:7px; height:7px; border-right:2px solid #d32f2f; border-bottom:2px solid #d32f2f; transform:rotate(45deg); margin-top:-3px; transition:transform .2s}
+.h4c[open] .h4-more .chev{transform:rotate(-135deg); margin-top:3px}
+.h4c[open] .h4-more{color:#b71c1c}
+.h4-tm{grid-column:1; grid-row:2; display:flex; flex-direction:column; justify-content:center; gap:8px; min-width:0; container-type:inline-size}
+.h4-t{display:flex; align-items:center; gap:5px; min-width:0}
+.h4-nm{font-size:1rem; font-size:min(1rem, calc((100cqi - 44px) / var(--n))); font-weight:800; color:#12151c; white-space:nowrap}
+.h4-nm a{color:inherit; text-decoration:none}
+.h4-lg{flex:0 0 auto; width:20px; height:20px; object-fit:contain}
+.h4-lg.dk{background:#1d2430; border-radius:5px; padding:2px; box-sizing:border-box}
+/* 12/09 Tom：客藍跟「倒」藍撞色、「會看得很亂」→ 客／主改灰框（Tom 選 B）；卡片裡藍色只代表倒／小、紅色只代表過／大（▲▼ 照舊紅綠） */
+.h4-sd{flex:0 0 auto; font-style:normal; font-size:.66rem; font-weight:900; color:#4b5563; background:#fff; box-shadow:inset 0 0 0 1.5px #9aa3ae; width:17px; height:17px; border-radius:4px; display:inline-grid; place-items:center}
+.h4c .t-a, .h4c .t-h, .h4c em.t-a, .h4c em.t-h{color:inherit}
+/* 賽事表的卡片也掛 .grow（給 hub.js／proto.js／games3.js 的篩選用）→ 蓋掉 .grow 的格線、內距、上框線、滑過底色 */
+.h4c.grow{display:block; padding:0; border-top:0; grid-template-columns:none; gap:0; color:inherit}
+.h4c.grow:hover{background:#fff}
+.h4c.grow[hidden]{display:none}
+/* 12/09 Tom「已經完賽的給底色會不會比較清楚」→ 整張卡淡灰（跟昨天那張表的完賽列同一個意思：打完了、不能買），賠率格改白底才分得出來 */
+.h4c.is-done, .h4c.grow.is-done:hover{background:#e9ecf0; box-shadow:0 0 0 1px rgba(16,24,40,.06)}
+.h4c.is-done .h4-od .od{background:rgba(255,255,255,.55); color:#6b7280}
+.h4c.is-done .h4-body{border-top-color:#d3d8df}
+/* 12/09 Tom：完賽的不讓分，開出的那一格標底色（原本金底）→ 12/11 Tom：主色對調，比分牌子金底、開出的那一格黑底；
+   黑底不夠一眼看懂 → 右上角加金色圓圈 ✓（Tom 在 ✓／「中」／WIN 裡選 ✓）。沒開出的更淡 */
+.h4c.is-done .h4-od .od:not(.win){opacity:.6}
+.h4c.is-done .h4-od .od.win{background:#1c212b; color:#fff; opacity:1}
+.h4c.is-done .h4-od .od.win b{color:#fff}
+.h4c.is-done .h4-od .od.win .h4-s, .h4c.is-done .h4-od .od.win small.mv{color:#aeb7c4}
+.h4c.is-done .h4-od .od.win .od-ar.up{color:#ff8787} .h4c.is-done .h4-od .od.win .od-ar.down{color:#69db7c}
+/* 12/09 Tom：完賽後單場頁「賠率」表（主表＋其他玩法）開出的選項也標起來，跟比賽卡同一套 */
+/* 12/11 Tom：「沒過的要灰底」→ 有開出的那一列，其他選項灰底變淡（跟比賽卡一樣） */
+.mk tr.has-win .od:not(.win), .mkx-r.has-win .od:not(.win){background:#e9ecf0; border-color:#e9ecf0; opacity:.6}
+.mk .od.win, .mkx .od.win{background:#1c212b; border-color:#1c212b; color:#fff; position:relative}
+.mk .od.win b, .mkx .od.win b{color:#fff}
+.mk .od.win small.mv, .mkx .od.win small.mv{color:#aeb7c4}
+.mk .od.win .od-ar.up, .mkx .od.win .od-ar.up{color:#ff8787} .mk .od.win .od-ar.down, .mkx .od.win .od-ar.down{color:#69db7c}
+/* 金色 ✓ 角標（比賽卡、精簡列、單場頁賠率表共用；勾用 SVG 畫，手機沒有 ✓ 字型也一樣） */
+.h4c.is-done .h4-od .od.win::after, .grow3.is-done .gr-o.win::after, .mk .od.win::after, .mkx .od.win::after{content:""; position:absolute; z-index:2; top:-7px; right:-7px; width:20px; height:20px; border-radius:50%; pointer-events:none;
+  background:#ffd23f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2100' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;
+  box-shadow:0 0 0 2px #fff, 0 1px 3px rgba(0,0,0,.25)}
+.mk-wk{display:inline-flex; align-items:center; gap:4px; background:#1c212b; color:#fff; border-radius:5px; padding:0 6px; margin-right:2px; font-weight:900}
+.mk-wk i{display:inline-block; width:14px; height:14px; border-radius:50%; background:#ffd23f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2100' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat}
+.h4-st{flex:0 0 auto; display:inline-flex; align-items:center}
+.h4-st .fin{transform:scale(.92); transform-origin:left center}
+/* 近 5 場紅藍珠（Tom 最喜歡的第一眼） */
+.h4-beads{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:5px 12px; font-size:.74rem; color:#6b7280}
+.h4-beads > small{font-weight:800; color:#6b7280}
+.h4-bt{display:inline-flex; align-items:center; gap:3px}
+.h4-bt .h4-sd{margin-right:2px}
+.h4-beads .bead{width:19px; height:19px; min-width:0; font-size:.62rem; line-height:19px; margin:0; padding:0}
+.h4-gos{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+.h4-gos a{display:flex; align-items:center; justify-content:center; gap:6px; border-radius:12px; padding:12px 8px; font-weight:900; text-decoration:none; font-size:.92rem}
+.h4-gos .g1{background:#fff; color:#12151c; box-shadow:inset 0 0 0 1.5px #12151c}
+.h4-gos .g2{background:#f39200; color:#12151c}
+.h4-od{grid-column:2; grid-row:2; display:flex; gap:6px; align-items:stretch}
+.h4-od .od{position:relative; width:78px; min-width:0; max-width:none; min-height:62px; margin:0; border:0; background:#efeff1; border-radius:10px; padding:13px 4px 6px; color:#12151c}
+.h4-od.three .od{width:60px}
+.h4-od .od b{font-size:1.12rem}
+.h4-od .od small.mv{font-size:.66rem; color:#8a93a0; font-weight:700; margin-top:1px}
+.h4-od button.od:hover{transform:none; background:#e4e4e8; border-color:transparent}
+.h4-od button.od[aria-pressed="true"]{background:#12151c; color:#fff}
+.h4-od button.od[aria-pressed="true"] .h4-s, .h4-od button.od[aria-pressed="true"] small.mv{color:#c9d1db}
+.h4-s{position:absolute; top:4px; left:0; right:0; text-align:center; font-style:normal; font-size:.6rem; color:#9aa1ab; font-weight:800}
+.h4-noml{align-self:center; font-size:.74rem; color:#8a93a0; text-align:right; line-height:1.4}
+.h4-ln{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:.8rem; color:#6b7280; padding-top:8px; border-top:1px solid #f0f1f3}
+.h4-ln b{color:#12151c; font-weight:800}
+.h4-hl{font-size:.76rem; color:#374151; background:#f3f4f6; border-radius:7px; padding:2px 8px; white-space:nowrap}
+.h4-hl i{font-style:normal; margin-right:3px}
+.h4-hl a{color:inherit; text-decoration:none; font-weight:700}
+.h4-body{padding:2px 12px 14px; border-top:1px dashed #e5e7eb}
+.h4-lines{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:12px}
+.h4-lines > div{background:#f6f7f9; border-radius:10px; padding:8px 10px}
+.h4-lines small{display:block; font-size:.68rem; color:#8a93a0; font-weight:700; margin-bottom:2px}
+.h4-lines .pv b{font-size:1rem; font-weight:900}
+.h4-ph{margin:14px 0 4px; font-size:.9rem; font-weight:900; color:#12151c}
+.h4-ph small{margin-left:6px; font-size:.7rem; font-weight:600; color:#8a93a0}
+.h4-kp{display:grid; grid-template-columns:84px 1fr; gap:4px 8px; padding:8px 0; border-top:1px solid #f0f1f3; font-size:.84rem; color:#1f2937}
+.h4-kp > small{font-size:.74rem; font-weight:800; color:#b45f00; padding-top:2px}
+.h4-kp p{margin:0; line-height:1.55}
+.h4-kp > div{display:flex; flex-direction:column; gap:6px}
+.h4-bar{display:grid; grid-template-columns:92px 1fr; align-items:center; gap:6px}
+.h4-bar .bn{font-size:.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.h4-bar .bn a{color:inherit; text-decoration:none}
+.h4-bar .bn small{margin-left:4px; color:#8a93a0; font-weight:600}
+.h4-bar .br{display:flex; height:20px; border-radius:6px; overflow:hidden; font-size:.7rem; font-weight:800; color:#fff}
+.h4-bar i{font-style:normal; display:flex; align-items:center; justify-content:center; white-space:nowrap; min-width:30px}
+.h4-bar .w{background:#e5484d} .h4-bar .l{background:#3b6fe0}
+.h4-go{display:block; margin-top:12px; text-align:center; background:#f39200; color:#12151c; font-weight:900; border-radius:12px; padding:12px; text-decoration:none}
+.h4-bet{display:block; margin-top:8px; text-align:center; font-size:.84rem; font-weight:800; color:#6b7280; text-decoration:none; padding:6px}
+.h4-empty{margin:8px 4px; padding:16px; background:#fff; border-radius:12px; text-align:center; color:#6b7280}
+.h4-empty[hidden]{display:none}
+.h4-links{display:flex; flex-direction:column; gap:8px; margin-top:16px}
+.h4-all{display:block; text-align:center; background:#12151c; color:#fff; font-weight:800; border-radius:12px; padding:13px; text-decoration:none}
+.h4-sl{display:block; text-align:center; font-weight:800; color:#12151c; text-decoration:none; padding:8px}
+.h4-note{margin:12px 4px 0; font-size:.76rem; color:#6b7280; line-height:1.8}
+@media (max-width:374px){
+  .h4-tm .h4-lg{display:none}
+  .h4-nm{font-size:min(1rem, calc((100cqi - 22px) / var(--n)))}
+  .h4-od .od{width:70px} .h4-od.three .od{width:54px}
+  /* 12/09 看重點／走勢圖改成上下兩行後，最窄的手機也放得下「看重點」三個字（原本只留箭頭） */
+}
+/* 12/09 Tom：「電腦版今日看盤跟賽事表等頁版型、切法明顯不一樣，感覺很奇怪」→ 頁首跟其他頁同一套（同色頁首帶、左對齊大標題、全寬），
+   找比賽那排電腦版直接攤開（跟賽事表一樣），手機才收進 🔍；右邊「這場的賠率走勢」（h4Side）跟著點選的那場換 */
+.h4-wall{background:radial-gradient(40% 90% at 85% 20%, rgba(211,32,39,.40), rgba(211,32,39,0) 70%), linear-gradient(135deg,#12151a 0%,#1c212b 60%,#2a1317 100%) !important}
+.h4-side{display:none}
+@media (min-width:700px){
+  .h4-top{padding-top:20px !important; padding-bottom:18px !important}
+  .h4-h h1{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+  .h4-find{display:none}
+  .h4-fp[hidden]{display:block !important}   /* hub.css 有 [hidden]{display:none !important}，要壓過它 */
+  .h4-chips{margin:14px 0 0; padding:0; flex-wrap:wrap; overflow:visible}
+  .h4c > summary{padding:13px 16px; column-gap:16px}
+  .h4-od .od{width:96px} .h4-od.three .od{width:80px}
+  .h4-body{padding:2px 16px 16px}
+  .h4-kp{grid-template-columns:110px 1fr}
+  .h4-bar{grid-template-columns:140px 1fr}
+  .h4-list .h4-in{max-width:var(--max); padding-left:24px; padding-right:24px}
+}
+@media (min-width:1000px){
+  .h4-list .h4-in{display:grid; grid-template-columns:minmax(0,1fr) 420px; column-gap:24px; align-items:start}
+  .h4-list .h4-in > *:not(.h4-side){grid-column:1}
+  .h4-side{display:block; grid-column:2; grid-row:1 / span 20; position:sticky; top:62px; margin-top:2px; background:#fff; border-radius:14px; box-shadow:0 0 0 1px rgba(16,24,40,.07), 0 1px 3px rgba(16,24,40,.05); padding:14px 16px}
+  .h4-sc[hidden]{display:none}
+  .h4-sc h3{margin:0 0 2px; font-size:1rem; font-weight:900}
+  .h4-sc .sd-g{margin:0 0 6px; font-size:.86rem; font-weight:700; color:#374151}
+  .h4-sc .sd-go{display:block; margin-top:10px; font-weight:800; color:#12151c; text-decoration:none}
+  .h4-side .sd-tip{margin:8px 0 0; font-size:.76rem; color:#8a93a0}
+  .h4c.sel{box-shadow:0 0 0 2.5px #12151c, 0 2px 8px rgba(16,24,40,.12)}
+  /* 賽事表：卡片兩欄（全寬一欄太空） */
+  .h4-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start}
+  .h4-cards .h4c{margin-bottom:0}
+}
+.h4-cards{margin-bottom:6px}
+
+/* 12/09 單場頁分頁「本場重點｜盤口｜盤路｜近況・對戰｜走勢圖」五顆：手機一排放得下（不換第二行） */
+@media (max-width:480px){
+  .ptabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:5px}
+  .ptabs::-webkit-scrollbar{display:none}
+  .ptabs button{flex:0 0 auto; padding:6px 9px; font-size:.88rem; white-space:nowrap}
+}
+@media (max-width:374px){ .ptabs button{padding:6px 8px; font-size:.84rem} }
+@media (max-width:374px){   /* 最窄的手機：近 5 場一排放得下（標籤＋客 5 顆＋主 5 顆） */
+  .h4-beads{gap:5px 8px}
+  .h4-bt{gap:2px}
+  .h4-beads .bead{width:16px; height:16px; line-height:16px; font-size:.56rem}
+}
+
+/* 12/09 賽事表手機第一眼要看到比賽卡（Tom：「要怎麼把資訊第一眼 show 出來也很重要」）：
+   四行說明換成一行、快篩（可單場、有場中…）收成一排可左右滑；搜尋列照留（往下捲會停在上面，jumpJs） */
+.lead-m{display:none}
+@media (max-width:700px){
+  .gm-hero .lead:not(.lead-m){display:none}
+  .gm-hero .lead-m{display:block; margin:4px 0 0}
+  .pgames .chips-f.flags{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px}
+  .pgames .chips-f.flags::-webkit-scrollbar{display:none}
+  .pgames .chips-f.flags button{flex:0 0 auto; white-space:nowrap}
+}
+
+/* 12/09 近 5 場切換（不讓分／讓分／大小）：三排都產好，<html data-bm> 決定顯示哪一排；沒選過＝讓分 */
+.h4-beads[data-bm]{display:none}
+html:not([data-bm]) .h4-beads[data-bm="hcap"], html[data-bm="hcap"] .h4-beads[data-bm="hcap"],
+html[data-bm="wl"] .h4-beads[data-bm="wl"], html[data-bm="ou"] .h4-beads[data-bm="ou"]{display:flex}
+.h4-bm{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; font:inherit; font-size:.72rem; font-weight:800; color:#374151; background:#fff; border:1px solid #c9ced6; border-radius:99px; padding:1px 6px 1px 8px; cursor:pointer; line-height:1.5; white-space:nowrap}
+.h4-bm .sw{color:#e07b00; flex:0 0 auto}
+.h4-bm:hover{border-color:#12151c}
+.h4-bm.h4-pulse .sw{animation:h4bm 0.9s ease-in-out 2}
+@keyframes h4bm{0%,100%{transform:none} 50%{transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){ .h4-bm.h4-pulse .sw{animation:none} }
+.h4-beads{flex-wrap:nowrap; gap:5px 8px}
+.h4-bt{gap:2px}
+@media (max-width:400px){ .h4-beads .bead{width:17px; height:17px; line-height:17px; font-size:.58rem} }
+.h4-bms{display:flex; align-items:center; gap:6px; margin:2px 4px 10px; font-size:.8rem; font-weight:800; color:#374151}
+.h4-bms span{margin-right:2px}
+.h4-bms button{font:inherit; font-size:.82rem; font-weight:800; height:30px; padding:0 12px; border-radius:99px; border:1px solid #c9ced6; background:#fff; color:#374151; cursor:pointer}
+.h4-bms button[aria-pressed="true"]{background:#12151c; border-color:#12151c; color:#fff}
+.pgames .h4-bms{margin:4px 0 12px}
+@media (min-width:1000px){ .h4-list .h4-bms{grid-column:1} }
+@media (max-width:374px){ .h4-bm{font-size:.66rem; padding:1px 5px 1px 6px} .h4-bms button{padding:0 10px} }
+
+/* 足球冰球選「讓分」：三路盤沒有過／倒紀錄 → 一行灰字說明（不偷換成大小） */
+.h4-bmno{min-width:0; font-size:.72rem; color:#8a93a0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* 12/09 Tom：網站名字改「台灣運彩-數據中心」＋小字「花惹發運動彩券行93021016」、拿掉橘底證號
+   原本手機上字跟著頁首高度縮到 12px／8px（右邊要讓位給證號）；證號拿掉後空出來 → 手機、平板字放大 */
+@media (max-width:820px){ .shop b{font-size:18px; letter-spacing:.01em} .shop span{font-size:12.5px} }
+@media (max-width:359px){ .shop b{font-size:16px} .shop span{font-size:11.5px} }
+
+/* 12/09 Tom：單場頁「技術指標」區（10 個指標；右上角傾向標：大／單 紅、小／雙 藍、客主＝深色框、中性灰） */
+/* 總覽（12/09 Tom 選 C 版「只看結論」）：每種玩法一行「看好【X】N 個指標／打平／看不出來」，細節收在下面的按鈕裡 */
+.tx-sum{list-style:none; margin:0 0 12px; padding:2px 14px; background:#f4f6fa; border-radius:12px}
+.tx-sum > li{display:grid; grid-template-columns:4em minmax(0,1fr) auto; gap:10px; align-items:center; padding:11px 0; border-top:1px solid #e3e7ed; min-width:0}
+.tx-sum > li:first-child{border-top:0}
+.tx-sum > li > b{font-size:.92rem; color:#475467}
+.tx-v{min-width:0; font-weight:800; font-size:.98rem; color:#0b1f3a; line-height:1.5}
+.tx-v em{font-style:normal; display:inline-block; margin-left:6px; padding:1px 10px; border-radius:8px; background:#0b1f3a; color:#fff; font-weight:900}
+.tx-v.r em{background:#c62828} .tx-v.b em{background:#1b5fbf}
+.tx-v.n{color:#8a93a0}
+.tx-sum > li > small{font-size:.8rem; font-weight:700; color:#667085; white-space:nowrap}
+/* 「看 10 個指標的細節 ▼」 */
+.tx-more > summary{list-style:none; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:8px; padding:12px; border:1.5px solid #0b1f3a; border-radius:10px; font-weight:800; color:#0b1f3a; -webkit-tap-highlight-color:transparent}
+.tx-more > summary::-webkit-details-marker{display:none}
+.tx-more > summary::after{content:"▼"; font-size:.7em; transition:transform .2s}
+.tx-more[open] > summary{margin-bottom:12px}
+.tx-more[open] > summary::after{transform:rotate(180deg)}
+.tx-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.tx{border:1px solid #e3e7ed; border-radius:12px; padding:11px 12px 10px; min-width:0}
+.tx-h{display:flex; align-items:center; gap:8px; min-width:0}
+.tx-no{flex:0 0 auto; font-weight:900; font-size:.72rem; line-height:1; color:#fff; background:#0b1f3a; border-radius:6px; padding:4px 6px; font-variant-numeric:tabular-nums}
+.tx-tt{flex:1 1 auto; min-width:0; font-size:1rem; line-height:1.35}
+.tx-tag{flex:0 0 auto; white-space:nowrap; font-weight:900; font-size:.82rem; line-height:1; padding:6px 10px; border-radius:99px}
+.tx-tag.r{background:#fde8e8; color:#c62828}
+.tx-tag.b{background:#e6efff; color:#1b5fbf}
+.tx-tag.t{background:#fff; color:#0b1f3a; box-shadow:inset 0 0 0 1.5px #0b1f3a}
+.tx-tag.n{background:#eef1f5; color:#7a8492}
+.tx-d{margin:6px 0 8px; font-size:.78rem; color:#6b7280; line-height:1.5}
+/* 每隊一列三欄：隊名｜現在的狀態｜下一場的比例（＋歷史次數） */
+.tx-r{list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:.88rem; line-height:1.4}
+.tx-r > li{display:grid; grid-template-columns:minmax(0,7.6em) minmax(0,1fr) auto; gap:2px 10px; align-items:center; min-width:0}
+.tx-tm{font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tx-r .tx-tm::before{display:inline-block; font-size:.6rem; font-weight:800; line-height:1.5; padding:0 4px; margin-right:4px; border-radius:4px; vertical-align:.15em; letter-spacing:0}
+.tx-r .tx-tm.t-a::before{content:"客"} .tx-r .tx-tm.t-h::before{content:"主"}
+.tx-st{min-width:0; color:#475467}
+.tx-st b{font-weight:900; color:#0b1f3a}
+.tx-sm{display:block; color:#98a2b3; font-size:.7rem}
+.tx-rs{display:flex; flex-direction:column; align-items:flex-end; white-space:nowrap; line-height:1.25; color:#344054}
+.tx-rs b{font-weight:900; font-size:1.06rem; color:#0b1f3a}
+.tx-rs small{color:#98a2b3; font-size:.68rem}
+.tx-x{grid-column:2 / -1; color:#8a93a0; font-size:.8rem}
+/* RSI 小量尺：左藍（偏冷）中灰右紅（偏熱），深色點＝現在的熱度 */
+.tx-m{position:relative; display:block; height:6px; margin:6px 6px 2px 0; max-width:110px; border-radius:99px; background:linear-gradient(90deg,#cddcff 0 35%,#e4e7ec 35% 65%,#fbd0d0 65%)}
+.tx-m > i{position:absolute; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:#0b1f3a; box-shadow:0 0 0 2px #fff}
+@media (min-width:900px){ .tx-list{grid-template-columns:1fr 1fr} .tx-r > li{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto} }
+
+/* ── 12/11 Tom：路單榜／異動榜的篩選鈕「排序不整齊」→ 每一排左邊小標（玩法／球種／顯示、範圍／球種），一排放不下就左右滑，不再折成好幾行 ── */
+.fl-rows{display:grid; gap:8px; margin:0 0 14px}
+.fl-row{display:flex; align-items:center; gap:10px; min-width:0}
+.fl-l{flex:0 0 2.4em; font-size:.78rem; font-weight:800; color:var(--muted); white-space:nowrap}
+.fl-row .fl-sc{flex:1 1 auto; min-width:0; display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; margin:0; padding:2px 22px 2px 0; scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.fl-sc::-webkit-scrollbar{display:none}
+.fl-sc button{flex:0 0 auto; white-space:nowrap}
+.fl-sc button small{margin-left:5px; font-weight:700; color:var(--muted)}
+.fl-sc button:is([aria-pressed="true"], [aria-selected="true"]) small{color:#c9d0da}
+@media (max-width:520px){ .fl-sc button{font-size:.84rem; padding:4px 12px} .fl-row .rv-toggle button{font-size:.84rem; padding:4px 12px} }
+/* 12/11 Tom：「大小・連幾場大分」的玩法名稱換另一個顏色 → 玩法名稱在色塊外面、深橘字（跟本場重點標題同一色＝玩法），色塊只放結果（紅＝過／大／單、藍＝輸／小／雙） */
+.stk{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+.stk-m{font-style:normal; font-weight:900; font-size:.86rem; color:#d9480f}
+.tk-m{font-style:normal; font-weight:800; color:#ffa94d}   /* 跑馬燈（深色底）的玩法名稱 */
+
+/* ── 12/11 Tom：盤口異動榜改成跟賽事表一樣的卡片（紅底賽事編號＋過關數＋時間），消費者不用重新適應；換邊改黑底白字＋⇄（原本灰字會被忽略）── */
+.mvc-list{display:grid; gap:10px; margin:4px 0 12px}
+@media (min-width:900px){ .mvc-list{grid-template-columns:1fr 1fr} }
+.mvc{display:grid; gap:8px; align-content:start; min-width:0; background:#eef0f3; border-radius:16px; padding:12px 14px}
+.mvc[hidden]{display:none}
+.mvc-h{display:flex; align-items:center; flex-wrap:wrap; gap:6px 7px; min-width:0; font-size:.8rem; color:#6b7280}
+.mvc-dt{white-space:nowrap} .mvc-dt b{color:#12151c; font-weight:800; font-size:.92rem; margin-left:2px}
+.mvc-lg{white-space:nowrap; margin-left:2px} .mvc-lg a{color:inherit}
+.mvc-tm{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 6px; font-size:1rem; line-height:1.4}
+.mvc-tm > i{font-style:normal; color:var(--muted); font-size:.8rem; font-weight:800}
+.mvc-box{display:grid; gap:5px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px}
+.mvc-k{font-size:.82rem; font-weight:700; color:var(--muted)}
+.mvc-m{font-style:normal; font-weight:900; color:#d9480f; margin-right:5px}
+.mvc-who{font-weight:800; color:var(--fg)}
+.mvc-v{display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; font-weight:900; font-size:1.18rem; font-variant-numeric:tabular-nums}
+.mvc-v.is-hc{font-size:1.02rem}   /* 讓分寫「隊名(線)」比較長，字小一點 */
+.mvc-v .mv-a{color:var(--muted); font-weight:700; font-size:.95rem}
+.mvc-to{display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-width:0}   /* 放不下時「上修」那顆標籤自己換行 */
+.mvc-to > b{white-space:nowrap}
+.mvc-to > i{font-style:normal; color:var(--muted)}
+.mvc-v b.up, .mvc-r1 b.up{color:#c0262d} .mvc-v b.down, .mvc-r1 b.down{color:#1b7a46} .mvc-v b.flip, .mvc-r1 b.flip{color:#12151c}
+.mvc .rk-tag{font-size:.74rem; font-weight:900; border-radius:99px; padding:2px 9px; white-space:nowrap; background:#f1f3f5; color:#5b6470}
+.mvc .rk-tag.up{background:#fdecec; color:#c0262d} .mvc .rk-tag.down{background:#e7f5ec; color:#1b7a46}
+.mvc .rk-tag.flip, .mv-tag.flip:not(.up):not(.down){background:#1b2a44; color:#fff}
+.mvc-rest{display:flex; flex-wrap:wrap; gap:2px 12px; font-size:.8rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:6px}
+.mvc-rest > small{font-size:inherit; font-weight:800}
+.mvc-r1 b{font-weight:800}
+.mvc-r1 .mvc-m{margin-right:3px}
+.mvc-go{justify-self:end; color:var(--brand-deep); font-weight:800; font-size:.84rem}
+a.mvc-box:hover .mvc-go{text-decoration:underline}
+.tl td.chg.flip:not(.up):not(.down){color:#1b2a44; background:#e9ecf2; font-weight:900}   /* 逐次變動紀錄裡的換邊 */
+
+/* 12/11 Tom：球隊頁「每場紀錄」本季全部留、預設只顯示最近 20 場（按鈕展開）；日期、比分點進那一場（舊比賽＝歷史單場頁） */
+.log-x tr.mo{display:none}
+.log-x.open tr.mo{display:table-row}
+.log-more{display:block; width:100%; margin:10px 0 0; padding:11px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; font:inherit; font-size:.9rem; font-weight:800; color:#d32f2f; cursor:pointer}
+.log-more .lm-c{display:none}
+.log-more[aria-expanded="true"] .lm-o{display:none}
+.log-more[aria-expanded="true"] .lm-c{display:inline}
+.log .sc-a{color:inherit; font-weight:800; text-decoration:underline; text-decoration-color:#b8bec8; text-underline-offset:3px}
+/* 歷史單場頁最上面那句（這場已經打完、盤路近況看球隊頁） */
+.mj-hist{margin:0 0 12px; padding:10px 12px; border-radius:10px; background:#f1f3f6; color:#3a4048; font-size:.88rem; line-height:1.65}
+.mj-hist a{font-weight:800}
+/* ── 12/12 免費嚴鎖版（build_analysis.js --free）的鎖頭：沒帶 --free 的頁面用不到這些 class ──
+   模糊的都是假資料（固定花樣、數字用 ::after 畫，原始碼裡沒有）；黑金＝VIP 色（不用皇冠） */
+/* 12/12：原本叫 .lk，跟梯子圖畫黑線的 svg.lk 撞名（灰底把賠率格子蓋掉）→ 改 .lk-box */
+.lk-box{position:relative; border-radius:12px; overflow:hidden; margin:6px 0 4px; min-height:156px; background:#fafafa; border:1px solid #ececec}
+.lk-fake{filter:blur(6px); opacity:.6; pointer-events:none; user-select:none; padding:10px 12px}
+.lk-cover{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px; text-align:center; background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.82))}
+.lk-badge{display:inline-flex; align-items:center; gap:6px; background:#151515; color:#f4d27c; border:1.5px solid #c9a04a; border-radius:99px; padding:5px 14px; font-weight:900; font-size:.95rem; box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.lk-t{font-size:1rem; font-weight:900; color:#1a1a1a; line-height:1.4}
+.lk-sub{font-size:.84rem; color:#4b5563; line-height:1.5; max-width:30em}
+.vip-lock.lk-btn{background:linear-gradient(180deg,#2b2b2b,#111); color:#f4d27c; border:1.5px solid #c9a04a; padding:8px 18px; font-size:.92rem; min-height:40px}
+.vip-lock.lk-btn:hover{background:#000}
+.vip-lock.lk-pill{padding:3px 10px; font-size:.8rem; gap:4px; background:#151515; color:#f4d27c; border:1px solid #c9a04a; white-space:nowrap; min-height:28px}
+.vip-lock.lk-pill:hover{background:#000}
+.vip-lock.lk-pill i{font-style:normal; font-size:.82em}
+.lk-n{display:inline-block; font-style:normal; font-weight:800}
+.lk-n::after{content:"58%"} .lk-n1::after{content:"4-6"} .lk-n2::after{content:"+3.5"} .lk-n3::after{content:"41%"} .lk-n4::after{content:"7/12"}
+.lk-c{filter:blur(4px); color:#6b7280; user-select:none}
+.lk-fk{filter:blur(3px); opacity:.55; pointer-events:none; user-select:none}
+.lk-note{display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:linear-gradient(90deg,#1b1b1b,#2c2517); color:#fff; margin:6px 0}
+.lk-note .lk-ic{font-size:1.25rem; flex:0 0 auto}
+.lk-nt{flex:1; display:flex; flex-direction:column; gap:3px; min-width:0}
+.lk-nt b{color:#f4d27c; font-size:.98rem; line-height:1.4}
+.lk-nt small{color:#ddd5c2; font-size:.82rem; line-height:1.5}
+.lk-note .lk-btn{flex:0 0 auto}
+@media (max-width:520px){ .lk-note{flex-wrap:wrap} .lk-note .lk-btn{width:100%; justify-content:center} }
+.lk-svg{width:100%; height:140px; display:block}
+.lk-tbl{width:100%; border-collapse:collapse} .lk-tbl td{border:1px solid #d9d9d9; padding:8px 4px; text-align:center}
+.lk-lns p{display:flex; gap:10px; align-items:center; margin:10px 0} .lk-lns span{flex:1; height:12px; border-radius:6px; background:#d4d4d4}
+.lk-more{text-align:center; margin:12px 0 2px}
+.lk-same{margin:6px 0}
+.tm-row.lk-row .tm-s{display:flex; align-items:center}
+.h4-beads.lk-row .lk-pill{margin-left:2px}
+.lk-mini{font-style:normal; font-size:.75em; margin-left:3px}
+html[data-bm="oe"] .h4-beads[data-bm="oe"]{display:flex}
+.lgk.lk-k .lk-pill{margin:6px 0 2px; align-self:flex-start}
+.board .lk-tr .stk{display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap}
+/* 樣品屋（昨天打完的 1～2 場全部打開） */
+.lk-sample{background:#fff8e6; border:1.5px solid #e7b94a; border-radius:12px; padding:12px 14px; line-height:1.65; margin:10px 0; font-size:.92rem; color:#3b2f12}
+.lk-sample b{background:#151515; color:#f4d27c; border-radius:99px; padding:1px 10px; margin-right:6px}
+.lk-sample span{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:8px}
+.h4c.h4-sample{border:2px solid #e7b94a !important; box-shadow:0 2px 14px rgba(231,185,74,.25)}
+.h4-smp{grid-column:1 / -1; margin:0 0 6px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; font-size:.84rem}
+.h4-smp b{background:#151515; color:#f4d27c; border-radius:99px; padding:2px 10px}
+.h4-smp span{color:#7a5a12}
+.h4-smp-go{display:block; text-align:center; margin:8px 0; padding:11px 10px; border-radius:10px; background:#151515; color:#f4d27c; font-weight:900; text-decoration:none; line-height:1.45}
+/* 免費嚴鎖版異動榜：一行就好（變幾次＋哪幾種玩法＋小鎖） */
+.mvc-box.lk-mvb{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; cursor:default}
+.lk-mvt{font-weight:800} .lk-mvt b{color:#c2410c; font-size:1.1em}
+.lk-mvb small{color:#6b7280; font-size:.82rem}
+.lk-mvb .lk-pill{margin-left:auto}
+/* 12/12 Tom：「紅藍兩色模糊了還是很好解讀」→ 示意圖一律灰色（假花樣每隊都一樣）、假數字改灰色長條：讀不出東西，也不會被當成真的紀錄 */
+.lk-fake .bead, .lk-fk .bead, .lk-fake .bead.r, .lk-fake .bead.b, .lk-fk .bead.r, .lk-fk .bead.b{background:#8e96a3}
+.lk-fake .ring, .lk-fk .ring, .lk-fake .ring.r, .lk-fake .ring.b, .lk-fk .ring.r, .lk-fk .ring.b{border-color:#8e96a3; color:#8e96a3}
+.lk-fake{opacity:.75}
+.lk-n::after, .lk-n1::after, .lk-n2::after, .lk-n3::after, .lk-n4::after{content:""; display:inline-block; width:2.4em; height:.8em; border-radius:4px; background:#cfd3d9; vertical-align:middle}
+.lk-n1::after{width:1.8em} .lk-n2::after{width:2.8em} .lk-n3::after{width:2.1em} .lk-n4::after{width:3em}
+.lk-c{color:transparent}
+/* 12/12 改良版（--free --soft）：鎖頭客氣一點——淺色一行、按鈕寫「免費解鎖」、單場頁鎖住的收成一張清單 */
+.lk-line{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:10px 12px; border-radius:12px; background:#faf7ef; border:1px solid #eadfc4; margin:6px 0}
+.lk-lt{flex:1 1 200px; min-width:0; display:flex; flex-direction:column; gap:2px}
+.lk-lt b{color:#3b2f12; font-size:.95rem; line-height:1.45}
+.lk-lt small{color:#6b7280; font-size:.82rem; line-height:1.5}
+.lk-rest{margin:8px 0 0}
+.lk-chg{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:6px 0 10px; font-weight:800; font-size:.92rem}
+.lk-chg b{color:#c2410c}
+.lk-vip h2 small{color:#a16207}
+.lk-vl{list-style:none; margin:4px 0 0; padding:0}
+.lk-vl li{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-top:1px dashed #e5e7eb}
+.lk-vl li:first-child{border-top:0}
+.lk-vi{font-size:1.2rem; line-height:1.3; flex:0 0 auto}
+.lk-vt{display:flex; flex-direction:column; gap:2px; min-width:0}
+.lk-vt b{font-size:.95rem; color:#1f2937}
+.lk-vt small{font-size:.82rem; color:#6b7280; line-height:1.5}
+.lk-vgo{text-align:center; margin:12px 0 2px}
+.lk-vgo .lk-btn{width:100%; justify-content:center}
+/* 改良版（agy 12/12）：首頁樣品屋縮成一條黑金橫幅；樣品屋頁「直接看梯子圖」；異動榜最上面一張樣品 */
+.h4-smpbar{display:flex; flex-direction:column; gap:3px; margin:4px 0 14px; padding:11px 14px; border-radius:12px; background:linear-gradient(90deg,#151515,#2c2517); border:1.5px solid #c9a04a; color:#f4d27c; text-decoration:none; line-height:1.5}
+.h4-smpbar b{font-size:.98rem}
+.h4-smpbar span{color:#e9e1cc; font-size:.86rem}
+.lk-smp-jump{display:inline-block; margin:8px 0 0; font-weight:900; color:#a16207}
+.lk-mvpin{margin:6px 0 14px; padding:10px; border-radius:14px; background:#fff8e6; border:1.5px solid #e7b94a}
+.lk-mvpin-h{margin:0 0 8px; font-size:.88rem; color:#5b4613}
+.lk-mvpin-h b{background:#151515; color:#f4d27c; border-radius:99px; padding:1px 10px; margin-right:6px}
+/* 12/12 Tom：「走勢圖白白的一片」→ 走勢圖示意（灰色剪影、每場同一張）模糊少一點、白霧淡一點，看得出那裡是一張走勢圖 */
+.lk-chart .lk-fake{filter:blur(2.5px); opacity:.9}
+.lk-chart .lk-cover{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.5))}

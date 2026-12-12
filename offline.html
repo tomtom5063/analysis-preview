@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>台灣運彩-數據中心・測試版</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="花惹發看盤">
+<style>
+[hidden]{display:none!important}
+html,body{margin:0;background:#0b1f3a}
+#hg-ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:system-ui,"Noto Sans TC",sans-serif;padding:24px}
+.hg-card{width:100%;max-width:340px;text-align:center}
+.hg-card h1{font-size:20px;margin:0 0 6px;font-weight:800}
+.hg-card p{font-size:13px;opacity:.78;margin:0 0 18px;line-height:1.6}
+.hg-card input{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:0;border-radius:10px;margin:0 0 10px;text-align:center;letter-spacing:2px}
+.hg-card button{width:100%;font-size:16px;padding:12px;border:0;border-radius:10px;background:#cf4a00;color:#fff;font-weight:700;cursor:pointer}
+.hg-card button:disabled{opacity:.6;cursor:wait}
+.hg-err{color:#ffb3a3;font-size:13px;min-height:18px;margin-top:8px}
+.hg-wait{font-size:14px;opacity:.8}
+</style>
+</head>
+<body>
+<div id="hg-ov"><p class="hg-wait" id="hg-w">載入中…</p><form class="hg-card" id="hg-f" hidden>
+<h1>台灣運彩-數據中心・測試版</h1>
+<p>內部測試頁面，請輸入密碼檢視。</p>
+<input id="hg-p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="請輸入密碼">
+<button type="submit">進入</button>
+<div class="hg-err" id="hg-e"></div>
+</form></div>
+<script id="hg-data" type="application/octet-stream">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</script>
+<script>(function(){var K='hg_k2',SALT="hfa-analysis-gate-v1",IT=300000,
+f=document.getElementById('hg-f'),w=document.getElementById('hg-w'),e=document.getElementById('hg-e'),pe=document.getElementById('hg-p'),bt=f.querySelector('button');
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function s64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+async function dec(raw){var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),d=b64(document.getElementById('hg-data').textContent.trim());
+var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));
+return await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+async function derive(p){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(SALT),iterations:IT,hash:'SHA-256'},m,256))}
+function show(html){document.open();document.write(html);document.close()}
+function ask(){w.hidden=true;f.hidden=false;try{pe.focus()}catch(x){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==='undefined'){w.textContent='請用最新版的 Chrome 或 Safari 開啟';return}
+var saved=null;try{saved=localStorage.getItem(K)}catch(x){}
+if(saved){dec(b64(saved)).then(show,function(){try{localStorage.removeItem(K)}catch(x){}ask()})}else ask();
+f.addEventListener('submit',async function(ev){ev.preventDefault();e.textContent='';bt.disabled=true;bt.textContent='確認中…';var html=null,raw=null;
+try{raw=await derive(pe.value);html=await dec(raw)}catch(x){}
+if(html===null){bt.disabled=false;bt.textContent='進入';e.textContent='密碼不對';pe.value='';pe.focus();return}
+try{localStorage.setItem(K,s64(raw))}catch(x){}show(html)});})();</script>
+</body>
+</html>
