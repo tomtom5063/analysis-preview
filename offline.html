@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>台灣運彩-數據中心・測試版</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="花惹發看盤">
+<style>
+[hidden]{display:none!important}
+html,body{margin:0;background:#0b1f3a}
+#hg-ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:system-ui,"Noto Sans TC",sans-serif;padding:24px}
+.hg-card{width:100%;max-width:340px;text-align:center}
+.hg-card h1{font-size:20px;margin:0 0 6px;font-weight:800}
+.hg-card p{font-size:13px;opacity:.78;margin:0 0 18px;line-height:1.6}
+.hg-card input{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:0;border-radius:10px;margin:0 0 10px;text-align:center;letter-spacing:2px}
+.hg-card button{width:100%;font-size:16px;padding:12px;border:0;border-radius:10px;background:#cf4a00;color:#fff;font-weight:700;cursor:pointer}
+.hg-card button:disabled{opacity:.6;cursor:wait}
+.hg-err{color:#ffb3a3;font-size:13px;min-height:18px;margin-top:8px}
+.hg-wait{font-size:14px;opacity:.8}
+</style>
+</head>
+<body>
+<div id="hg-ov"><p class="hg-wait" id="hg-w">載入中…</p><form class="hg-card" id="hg-f" hidden>
+<h1>台灣運彩-數據中心・測試版</h1>
+<p>內部測試頁面，請輸入密碼檢視。</p>
+<input id="hg-p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="請輸入密碼">
+<button type="submit">進入</button>
+<div class="hg-err" id="hg-e"></div>
+</form></div>
+<script id="hg-data" type="application/octet-stream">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</script>
+<script>(function(){var K='hg_k2',SALT="hfa-analysis-gate-v1",IT=300000,
+f=document.getElementById('hg-f'),w=document.getElementById('hg-w'),e=document.getElementById('hg-e'),pe=document.getElementById('hg-p'),bt=f.querySelector('button');
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function s64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+async function dec(raw){var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),d=b64(document.getElementById('hg-data').textContent.trim());
+var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));
+return await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+async function derive(p){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(SALT),iterations:IT,hash:'SHA-256'},m,256))}
+function show(html){document.open();document.write(html);document.close()}
+function ask(){w.hidden=true;f.hidden=false;try{pe.focus()}catch(x){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==='undefined'){w.textContent='請用最新版的 Chrome 或 Safari 開啟';return}
+var saved=null;try{saved=localStorage.getItem(K)}catch(x){}
+if(saved){dec(b64(saved)).then(show,function(){try{localStorage.removeItem(K)}catch(x){}ask()})}else ask();
+f.addEventListener('submit',async function(ev){ev.preventDefault();e.textContent='';bt.disabled=true;bt.textContent='確認中…';var html=null,raw=null;
+try{raw=await derive(pe.value);html=await dec(raw)}catch(x){}
+if(html===null){bt.disabled=false;bt.textContent='進入';e.textContent='密碼不對';pe.value='';pe.focus();return}
+try{localStorage.setItem(K,s64(raw))}catch(x){}show(html)});})();</script>
+</body>
+</html>
